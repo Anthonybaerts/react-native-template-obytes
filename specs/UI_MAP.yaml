@@ -787,6 +787,109 @@ screens:
         label: "Particulier"
         icon: "User"
 
+  - name: "CalendarScreen"
+    import: "@ui/screens"
+    file: "src/ui/screens/CalendarScreen/CalendarScreen.tsx"
+    description: "Calendar screen displaying monthly overview with time-based schedule and events"
+    components_used:
+      - name: "Header"
+        purpose: "Screen title display"
+        props_used:
+          - "title: 'Kalender'"
+      - name: "TimeSlot"
+        purpose: "Individual time slot with events display"
+        props_used:
+          - "time: string (e.g. '07:00')"
+          - "events: EventItem[] with id, title, color"
+      - name: "Calendar"
+        purpose: "Calendar placeholder icon in dashed area"
+        props_used:
+          - "width: 32"
+          - "height: 36"
+          - "color: theme.colors.gray[500]"
+      - name: "ChevronLeft"
+        purpose: "Previous month navigation"
+        props_used:
+          - "width: 28"
+          - "height: 28"
+          - "color: 'white'"
+      - name: "ChevronRight"
+        purpose: "Next month navigation"
+        props_used:
+          - "width: 28"
+          - "height: 28"
+          - "color: 'white'"
+      - name: "Pencil"
+        purpose: "Date edit icon"
+        props_used:
+          - "width: 24"
+          - "height: 24"
+          - "color: theme.colors.primary.main"
+      - name: "Group"
+        purpose: "Bottom navigation clients icon"
+        props_used:
+          - "width: 28"
+          - "height: 28"
+          - "color: theme.colors.gray[500]"
+    screen_structure:
+      - "Main header with 'Kalender' title"
+      - "Month navigation header with arrows and month/year"
+      - "Calendar placeholder area (dashed border with instructional text)"
+      - "Date selection bar with current date and edit icon"
+      - "Time slots list (06:00 - 13:00) with color-coded events"
+      - "Bottom navigation with active calendar tab"
+    sample_data:
+      selected_date: "Donderdag, 2 November"
+      selected_month: "November 2023"
+      time_slots:
+        - time: "06:00"
+          events: []
+        - time: "07:00"
+          events:
+            - id: "1"
+              title: "Jansen Inst..."
+              color: "yellow"
+            - id: "2"
+              title: "Bakker App..."
+              color: "blue"
+        - time: "08:00"
+          events: []
+        - time: "09:00"
+          events:
+            - id: "3"
+              title: "De Vries Woonh..."
+              color: "green"
+        - time: "10:00"
+          events: []
+        - time: "11:00"
+          events:
+            - id: "4"
+              title: "Jansen Inst..."
+              color: "yellow"
+            - id: "5"
+              title: "Bakker App..."
+              color: "blue"
+        - time: "12:00"
+          events: []
+        - time: "13:00"
+          events:
+            - id: "6"
+              title: "Client Name ..."
+              color: "gray"
+    event_colors:
+      yellow: "Jansen installations"
+      blue: "Bakker applications"
+      green: "De Vries housing"
+      gray: "General client events"
+    calendar_placeholder:
+      border: "2px dashed theme.colors.gray[600]"
+      background: "theme.colors.gray[800]"
+      messages:
+        - "Calendar Placeholder"
+        - "This is where the calendar goes."
+        - "Don't make it on your own,"
+        - "wait for a stage in implementation plan."
+
 # Common Icon Props
 icon_props:
   - name: "size"
