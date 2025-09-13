@@ -881,6 +881,70 @@ export function App() {
 }
 ```
 
+### LoginScreen
+
+Authentication screen with email/password form and logo placeholder for user login.
+
+**Components Used:**
+- `Header` - Screen title display
+- `Input` - Email and password input fields with icons
+- `Button` - Login action and forgot password link
+- `Email`, `Lock` - Input field icons
+
+**Props:**
+- `email?: string` - Email input value (default: "")
+- `password?: string` - Password input value (default: "")
+- `onEmailChange?: (email: string) => void` - Email change handler
+- `onPasswordChange?: (password: string) => void` - Password change handler
+- `onLogin?: () => void` - Login button handler
+- `onForgotPassword?: () => void` - Forgot password handler
+
+**Examples:**
+```tsx
+import { LoginScreen } from '@ui/screens';
+
+// Basic usage
+<LoginScreen />
+
+// With handlers
+<LoginScreen
+  email="user@example.nl"
+  password=""
+  onEmailChange={(email) => setEmail(email)}
+  onPasswordChange={(password) => setPassword(password)}
+  onLogin={() => handleLogin()}
+  onForgotPassword={() => handleForgotPassword()}
+/>
+```
+
+**Screen Structure:**
+- Header with "Login" title
+- Logo placeholder area (dashed border rectangle)
+- Email input field with email icon and Dutch placeholder
+- Password input field with lock icon and secure text entry
+- Primary "Inloggen" (Login) button
+- Text "Wachtwoord vergeten?" (Forgot password) link
+- Footer with copyright text
+
+**Form Fields:**
+- **E-mailadres** - Email input with email icon, placeholder "voorbeeld@email.nl"
+- **Wachtwoord** - Password input with lock icon, placeholder "Voer je wachtwoord in"
+
+**Authentication Features:**
+- Secure password input (masked text)
+- Email keyboard type for email field
+- No auto-capitalization/correction for email
+- Simple icon style (no bordered backgrounds)
+
+**Example Usage:**
+```tsx
+import { LoginScreen } from '@ui/screens';
+
+export function App() {
+  return <LoginScreen />;
+}
+```
+
 ## TypeScript
 
 The library is fully typed with TypeScript. All design tokens export their types:
