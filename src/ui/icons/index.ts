@@ -11,6 +11,7 @@ export { Briefcase } from './Briefcase';
 export { Location } from './Location';
 export { Group } from './Group';
 export { ChevronRight } from './ChevronRight';
+export { ChevronLeft } from './ChevronLeft';
 export { Calendar } from './Calendar';
 export { ArrowLeft } from './ArrowLeft';
 export { Add } from './Add';

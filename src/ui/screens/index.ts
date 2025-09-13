@@ -6,3 +6,4 @@
 export * from './ClientsScreen';
 export * from './ClientInfoScreen';
 export * from './NewClientScreen';
+export * from './CalendarScreen';
