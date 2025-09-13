@@ -1,9 +1,8 @@
 import * as React from 'react';
 import { View, Text, StyleSheet, ScrollView, SafeAreaView, TouchableOpacity } from 'react-native';
-import { 
-  TabSelection, 
-  Input, 
-  Button 
+import {
+  Input,
+  Button
 } from '../../components';
 import { 
   ArrowLeft,
@@ -75,20 +74,37 @@ export function NewClientScreen() {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Type Klant</Text>
             <View style={styles.tabContainer}>
-              <TabSelection
-                label="Zakelijk"
-                color="gray"
-                active={clientType === 'business'}
+              <TouchableOpacity
+                style={[
+                  styles.tabButton,
+                  clientType === 'business' && styles.activeTab
+                ]}
                 onPress={() => setClientType('business')}
-                style={styles.tabButton}
-              />
-              <TabSelection
-                label="Particulier"
-                color="blue"
-                active={clientType === 'personal'}
+              >
+                <Briefcase width={24} height={24} color={clientType === 'business' ? theme.colors.primary.main : theme.colors.gray[500]} />
+                <Text style={[
+                  styles.tabText,
+                  clientType === 'business' && styles.activeTabText
+                ]}>
+                  Zakelijk
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[
+                  styles.tabButton,
+                  clientType === 'personal' && styles.activeTab
+                ]}
                 onPress={() => setClientType('personal')}
-                style={styles.tabButton}
-              />
+              >
+                <User width={24} height={24} color={clientType === 'personal' ? theme.colors.primary.main : theme.colors.gray[500]} />
+                <Text style={[
+                  styles.tabText,
+                  clientType === 'personal' && styles.activeTabText
+                ]}>
+                  Particulier
+                </Text>
+              </TouchableOpacity>
             </View>
           </View>
 
@@ -103,7 +119,7 @@ export function NewClientScreen() {
                 onChangeText={(text) => updateField('name', text)}
                 leftIcon={<User width={16} height={16} />}
                 rightIcon={formData.name ? <Close width={20} height={20} /> : undefined}
-                onRightPress={() => clearField('name')}
+                showRightIcon={!!formData.name}
                 iconStyle="bordered"
                 state="filled"
               />
@@ -118,7 +134,7 @@ export function NewClientScreen() {
                 onChangeText={(text) => updateField('email', text)}
                 leftIcon={<Email width={16} height={16} />}
                 rightIcon={formData.email ? <Close width={20} height={20} /> : undefined}
-                onRightPress={() => clearField('email')}
+                showRightIcon={!!formData.email}
                 iconStyle="bordered"
                 state="filled"
                 keyboardType="email-address"
@@ -134,7 +150,7 @@ export function NewClientScreen() {
                 onChangeText={(text) => updateField('phone', text)}
                 leftIcon={<Call width={16} height={16} />}
                 rightIcon={formData.phone ? <Close width={20} height={20} /> : undefined}
-                onRightPress={() => clearField('phone')}
+                showRightIcon={!!formData.phone}
                 iconStyle="bordered"
                 state="filled"
                 keyboardType="phone-pad"
@@ -150,7 +166,7 @@ export function NewClientScreen() {
                 onChangeText={(text) => updateField('address', text)}
                 leftIcon={<Location width={16} height={16} />}
                 rightIcon={formData.address ? <Close width={20} height={20} /> : undefined}
-                onRightPress={() => clearField('address')}
+                showRightIcon={!!formData.address}
                 iconStyle="bordered"
                 state="filled"
               />
@@ -165,7 +181,7 @@ export function NewClientScreen() {
                 onChangeText={(text) => updateField('postalCode', text)}
                 leftIcon={<Location width={16} height={16} />}
                 rightIcon={formData.postalCode ? <Close width={20} height={20} /> : undefined}
-                onRightPress={() => clearField('postalCode')}
+                showRightIcon={!!formData.postalCode}
                 iconStyle="bordered"
                 state="filled"
               />
@@ -267,6 +283,22 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.colors.gray[600],
     backgroundColor: theme.colors.gray[800],
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.spacing[2],
+  },
+  activeTab: {
+    borderColor: theme.colors.primary.main,
+    backgroundColor: theme.colors.primary['20'] || 'rgba(66, 133, 243, 0.1)',
+  },
+  tabText: {
+    color: theme.colors.white,
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  activeTabText: {
+    color: theme.colors.white,
   },
   fieldsContainer: {
     gap: theme.spacing[5],
