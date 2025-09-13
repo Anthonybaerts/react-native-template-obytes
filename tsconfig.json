@@ -4,9 +4,15 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@ui/*": ["./src/ui/*"],
-      "@env": ["./src/lib/env.js"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@ui/*": [
+        "./src/ui/*"
+      ],
+      "@env": [
+        "./src/lib/env.js"
+      ]
     },
     "esModuleInterop": true,
     "checkJs": true
@@ -24,8 +30,6 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    ".expo/types/**/*.ts",
-    "expo-env.d.ts",
     "nativewind-env.d.ts"
   ]
 }
