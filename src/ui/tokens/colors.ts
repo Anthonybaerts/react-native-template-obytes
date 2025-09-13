@@ -15,7 +15,12 @@ export const colors = {
   // Success/Green
   success: {
     main: '#4CAF50',
-    '20': '#4CAF5033', // 20% opacity
+    '20': 'rgba(76, 175, 80, 0.2)', // 20% opacity
+  },
+
+  // Warning/Yellow
+  warning: {
+    main: '#FFD700',
   },
 
   // Grayscale
