@@ -9,7 +9,7 @@ export const colors = {
     main: '#2774F1',
     light: '#4285F3',
     '40': '#4285F3CC', // 40% opacity
-    '20': '#4285F333', // 20% opacity
+    '20': 'rgba(66, 133, 243, 0.2)', // 20% opacity
   },
 
   // Success/Green

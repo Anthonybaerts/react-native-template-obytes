@@ -284,6 +284,57 @@ components:
         default: false
         description: "Active/selected state"
 
+  - name: "Input"
+    import: "@ui/components"
+    file: "src/ui/components/Input/Input.tsx"
+    description: "Search input component with multiple states and icon styles"
+    variants:
+      - "simple"
+      - "bordered"
+    sizes: []
+    states:
+      - "default"
+      - "selected"
+      - "typing"
+      - "filled"
+    props:
+      - name: "placeholder"
+        type: "string"
+        optional: true
+        default: "Placeholder"
+        description: "Placeholder text"
+      - name: "leftIcon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Left side icon"
+      - name: "rightIcon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Right side icon"
+      - name: "showLeftIcon"
+        type: "boolean"
+        optional: true
+        default: true
+        description: "Whether to show the left icon"
+      - name: "showRightIcon"
+        type: "boolean"
+        optional: true
+        default: false
+        description: "Whether to show the right icon"
+      - name: "iconStyle"
+        type: "'simple' | 'bordered'"
+        optional: true
+        default: "simple"
+        description: "Icon style variant"
+      - name: "state"
+        type: "'default' | 'selected' | 'typing' | 'filled'"
+        optional: true
+        description: "Input state (auto-detected if not provided)"
+      - name: "containerStyle"
+        type: "ViewStyle"
+        optional: true
+        description: "Custom container style"
+
 # Common Icon Props
 icon_props:
   - name: "size"

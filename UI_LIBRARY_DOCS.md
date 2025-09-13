@@ -270,6 +270,60 @@ import { TabSelection } from '@ui';
 />
 ```
 
+### Input
+
+Search input component with multiple states and icon styles.
+
+**Props:**
+- `placeholder?: string` - Placeholder text (default: 'Placeholder')
+- `leftIcon?: React.ReactNode` - Left side icon
+- `rightIcon?: React.ReactNode` - Right side icon
+- `showLeftIcon?: boolean` - Whether to show the left icon (default: true)
+- `showRightIcon?: boolean` - Whether to show the right icon (default: false)
+- `iconStyle?: 'simple' | 'bordered'` - Icon style variant (default: 'simple')
+- `state?: 'default' | 'selected' | 'typing' | 'filled'` - Input state (auto-detected if not provided)
+- `containerStyle?: ViewStyle` - Custom container style
+- `style?: ViewStyle` - Custom input style
+- `...TextInputProps` - All standard TextInput props
+
+**States:**
+- **Default**: Initial state with gray placeholder
+- **Selected**: Same as default (focus without typing)
+- **Typing**: White text while user is typing
+- **Filled**: White text when input has content
+
+**Icon Styles:**
+- **Simple**: Icon displayed as-is
+- **Bordered**: Icon wrapped in blue circular background
+
+**Examples:**
+```tsx
+import { Input, Search } from '@ui';
+
+// Basic search input
+<Input
+  placeholder="Search..."
+  leftIcon={<Search />}
+  iconStyle="simple"
+/>
+
+// Bordered icon style
+<Input
+  placeholder="Search..."
+  leftIcon={<Search />}
+  iconStyle="bordered"
+  value={searchText}
+  onChangeText={setSearchText}
+/>
+
+// Controlled state
+<Input
+  placeholder="Enter text..."
+  leftIcon={<Search />}
+  state="filled"
+/>
+```
+
 ## TypeScript
 
 The library is fully typed with TypeScript. All design tokens export their types:
