@@ -890,6 +890,123 @@ screens:
         - "Don't make it on your own,"
         - "wait for a stage in implementation plan."
 
+  - name: "NewTaskScreen"
+    import: "@ui/screens"
+    file: "src/ui/screens/NewTaskScreen/NewTaskScreen.tsx"
+    description: "New task creation screen with time selection, client selection, work type options, and description"
+    components_used:
+      - name: "Header"
+        purpose: "Navigation with back button and save text button"
+        props_used:
+          - "title: 'Nieuwe Taak'"
+          - "leftIcon: <ArrowLeft />"
+          - "rightText: 'Opslaan'"
+          - "rightTextColor: theme.colors.primary.main"
+          - "onLeftPress: onBack"
+          - "onRightPress: onSave"
+      - name: "HourSelector"
+        purpose: "Start and end time selection with selected state"
+        props_used:
+          - "label: 'Starttijd' | 'Eindtijd'"
+          - "time: string (e.g. '08:00', '09:00|')"
+          - "selected: boolean"
+          - "onPress: handler function"
+      - name: "InfoCard"
+        purpose: "Duration display with clock icon"
+        props_used:
+          - "text: 'Duur: 1 uur'"
+      - name: "Input"
+        purpose: "Client search and description fields"
+        props_used:
+          - "placeholder: Dutch placeholder text"
+          - "leftIcon: <User /> (for client field)"
+          - "rightIcon: <Close /> (conditional)"
+          - "iconStyle: 'bordered'"
+          - "multiline: true (for description)"
+          - "numberOfLines: 4 (for description)"
+          - "showRightIcon: boolean based on content"
+      - name: "TabSelection"
+        purpose: "Work type selection with colored indicators"
+        props_used:
+          - "label: work type name"
+          - "color: 'blue' | 'yellow' | 'green' | 'gray'"
+          - "active: boolean"
+          - "onPress: selection handler"
+      - name: "Button"
+        purpose: "Save and cancel actions"
+        props_used:
+          - "variant: 'primary' | 'outline'"
+          - "size: 'large'"
+          - "showIcon: false"
+          - "onPress: handler function"
+          - "children: 'Taak Opslaan' | 'Annuleren'"
+    screen_structure:
+      - "Header with back navigation and 'Opslaan' save button"
+      - "Date display header"
+      - "Time selection container with start/end selectors and duration info"
+      - "Client search input with user icon"
+      - "Work type selection grid (2x2) with colored indicators"
+      - "Description textarea with placeholder"
+      - "Action buttons: 'Taak Opslaan' (primary) and 'Annuleren' (outline)"
+    form_fields:
+      - field: "startTime"
+        component: "HourSelector"
+        label: "Starttijd"
+        default: "08:00"
+        selected: false
+      - field: "endTime"
+        component: "HourSelector"
+        label: "Eindtijd"
+        default: "09:00|"
+        selected: true
+      - field: "duration"
+        component: "InfoCard"
+        display: "Duur: 1 uur"
+        icon: "Clock"
+      - field: "client"
+        component: "Input"
+        placeholder: "Zoek of selecteer een klant"
+        icon: "User"
+        icon_style: "bordered"
+        clear_button: true
+      - field: "description"
+        component: "Input"
+        placeholder: "Korte beschrijving van de taak..."
+        multiline: true
+        lines: 4
+        clear_button: true
+    work_types:
+      - id: "maintenance"
+        label: "Onderhoud"
+        color: "blue"
+        default_active: true
+      - id: "project"
+        label: "Project"
+        color: "yellow"
+        default_active: false
+      - id: "client_visit"
+        label: "Klantenbezoek"
+        color: "green"
+        default_active: false
+      - id: "free_task"
+        label: "Vrije Taak"
+        color: "gray"
+        default_active: false
+    sample_data:
+      selected_date: "Donderdag, 2 November 2023"
+      start_time: "08:00"
+      end_time: "09:00|"
+      duration: "Duur: 1 uur"
+      client_query: ""
+      description: ""
+      selected_work_type: "maintenance"
+    time_selector_layout:
+      container: "12px border radius, gray-700 border, gray-800 background"
+      selectors: "horizontal row with 24px blue divider line"
+      start_selector: "default state"
+      end_selector: "selected state with blue-60 border"
+      duration_card: "centered with clock icon"
+
 # Common Icon Props
 icon_props:
   - name: "size"

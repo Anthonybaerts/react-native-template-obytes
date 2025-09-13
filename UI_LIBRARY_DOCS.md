@@ -808,6 +808,79 @@ export function App() {
 }
 ```
 
+### NewTaskScreen
+
+New task creation screen with time selection, client selection, work type options, and description.
+
+**Components Used:**
+- `Header` - Navigation with back button and save text button
+- `HourSelector` - Start and end time selection
+- `InfoCard` - Duration display with clock icon
+- `Input` - Client search and description fields
+- `TabSelection` - Work type selection (4 colored options)
+- `Button` - Save and cancel actions
+- `ArrowLeft`, `User`, `Close`, `Pencil` - Various icons
+
+**Props:**
+- `selectedDate?: string` - Selected date display (default: "Donderdag, 2 November 2023")
+- `startTime?: string` - Start time (default: "08:00")
+- `endTime?: string` - End time (default: "09:00|")
+- `duration?: string` - Duration text (default: "Duur: 1 uur")
+- `selectedWorkType?: WorkType` - Selected work type (default: "maintenance")
+- `clientQuery?: string` - Client search query (default: "")
+- `description?: string` - Task description (default: "")
+- Various handlers for interactions
+
+**Work Types:**
+- **Onderhoud** (Maintenance) - Blue, default active
+- **Project** - Yellow
+- **Klantenbezoek** (Client Visit) - Green
+- **Vrije Taak** (Free Task) - Gray
+
+**Examples:**
+```tsx
+import { NewTaskScreen } from '@ui/screens';
+
+// Basic usage
+<NewTaskScreen />
+
+// With custom handlers
+<NewTaskScreen
+  selectedDate="Vrijdag, 3 November 2023"
+  startTime="10:00"
+  endTime="11:30"
+  duration="Duur: 1.5 uur"
+  selectedWorkType="project"
+  onBack={() => console.log('go back')}
+  onSave={() => console.log('save task')}
+  onWorkTypeSelect={(type) => console.log('work type:', type)}
+/>
+```
+
+**Screen Structure:**
+- Header with back navigation and "Opslaan" save button
+- Date display header
+- Time selection with start/end selectors and duration info
+- Client search input with user icon
+- Work type selection grid (2x2) with colored indicators
+- Description textarea with placeholder
+- Action buttons: "Taak Opslaan" (primary) and "Annuleren" (outline)
+
+**Form Fields:**
+- **Time Selection** - Visual time pickers with selected state
+- **Client** - Search input with bordered user icon and clear button
+- **Work Type** - Grid of 4 colored options with circle indicators
+- **Description** - Multiline textarea with clear functionality
+
+**Example Usage:**
+```tsx
+import { NewTaskScreen } from '@ui/screens';
+
+export function App() {
+  return <NewTaskScreen />;
+}
+```
+
 ## TypeScript
 
 The library is fully typed with TypeScript. All design tokens export their types:
