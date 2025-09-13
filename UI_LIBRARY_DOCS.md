@@ -490,6 +490,81 @@ import { Note } from '@ui';
 />
 ```
 
+## Screens
+
+Complete screen implementations using Vakker UI components. Each screen demonstrates how to compose components together to create functional app screens.
+
+### ClientsScreen
+
+Main clients list screen with search functionality, client cards, and navigation.
+
+**Components Used:**
+- `Header` - Screen title "Klanten"
+- `Input` - Search input with Search icon
+- `CustomerCard` - Client information display
+- `TabButton` - Bottom navigation (Calendar/Clients)
+- `RoundButton` - Floating add client button
+
+**Component Mapping:**
+```tsx
+// Header (title only)
+<Header title="Klanten" />
+
+// Search input
+<Input
+  icon={<Search />}
+  placeholder="Zoek klanten..."
+  value={searchQuery}
+  onChangeText={setSearchQuery}
+/>
+
+// Customer cards
+<CustomerCard
+  title="Bakker Appartementen"
+  clientType="Zakelijk"
+  contactPerson="Mevr. Emma Bakker"
+  phone="+31 6 45678901"
+  address="Herengracht 89, Amsterdam"
+  onPress={() => handleClientPress('1')}
+/>
+
+// Bottom navigation
+<TabButton
+  icon={<Calendar />}
+  label="Kalender"
+  onPress={() => handleTabPress('calendar')}
+/>
+<TabButton
+  icon={<Group />}
+  label="Klanten"
+  active
+  onPress={() => handleTabPress('clients')}
+/>
+
+// Floating action button
+<RoundButton
+  icon={<AddUser />}
+  onPress={handleAddClient}
+/>
+```
+
+**Screen Structure:**
+- Header with screen title
+- Search input for filtering clients
+- Section header with client count
+- List of client cards with contact information
+- Bottom navigation tabs
+- Floating add button
+
+**Example Usage:**
+```tsx
+import { ClientsScreen } from '@ui/screens';
+
+export function App() {
+  return <ClientsScreen />;
+}
+```
+
 ## TypeScript
 
 The library is fully typed with TypeScript. All design tokens export their types:
