@@ -742,6 +742,72 @@ export function App() {
 }
 ```
 
+### CalendarScreen
+
+Calendar screen displaying monthly overview with time-based schedule and events.
+
+**Components Used:**
+- `Header` - Screen title display
+- `TimeSlot` - Individual time slot with events
+- `Calendar` (icon) - Calendar placeholder icon
+- `ChevronLeft`, `ChevronRight` - Month navigation
+- `Pencil` - Date edit icon
+- `Group` - Bottom navigation icon
+
+**Props:**
+- `selectedDate?: string` - Currently selected date (default: "Donderdag, 2 November")
+- `selectedMonth?: string` - Current month display (default: "November 2023")
+- `onDateEdit?: () => void` - Date edit handler
+- `onPrevMonth?: () => void` - Previous month navigation handler
+- `onNextMonth?: () => void` - Next month navigation handler
+
+**Examples:**
+```tsx
+import { CalendarScreen } from '@ui/screens';
+
+// Basic usage
+<CalendarScreen />
+
+// With custom handlers
+<CalendarScreen
+  selectedDate="Vrijdag, 3 November"
+  selectedMonth="December 2023"
+  onDateEdit={() => console.log('edit date')}
+  onPrevMonth={() => console.log('previous month')}
+  onNextMonth={() => console.log('next month')}
+/>
+
+// Time slots with events
+// The screen displays events for different time slots:
+// 07:00 - Jansen Inst... (yellow), Bakker App... (blue)
+// 09:00 - De Vries Woonh... (green)
+// 11:00 - Jansen Inst... (yellow), Bakker App... (blue)
+// 13:00 - Client Name ... (gray)
+```
+
+**Screen Structure:**
+- Main header with "Kalender" title
+- Month navigation header with arrows and month/year
+- Calendar placeholder area (dashed border with instructional text)
+- Date selection bar with current date and edit icon
+- Time slots list (06:00 - 13:00) with color-coded events
+- Bottom navigation with active calendar tab
+
+**Event Colors:**
+- **Yellow** - Jansen installations
+- **Blue** - Bakker applications
+- **Green** - De Vries housing
+- **Gray** - General client events
+
+**Example Usage:**
+```tsx
+import { CalendarScreen } from '@ui/screens';
+
+export function App() {
+  return <CalendarScreen />;
+}
+```
+
 ## TypeScript
 
 The library is fully typed with TypeScript. All design tokens export their types:
