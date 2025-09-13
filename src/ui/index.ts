@@ -14,5 +14,5 @@ export * from './tokens';
 // Icons
 export * from './icons';
 
-// TODO: Components will be added here as they are implemented
-// export * from './components';
+// Components
+export * from './components';
