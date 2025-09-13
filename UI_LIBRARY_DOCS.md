@@ -653,6 +653,95 @@ export function App() {
 }
 ```
 
+### NewClientScreen
+
+Form screen for adding a new client with type selection and contact details input fields.
+
+**Components Used:**
+- Custom Header - Navigation with back button, title, and save text button
+- Custom Tab Buttons - Client type selection (Zakelijk/Particulier) with icons
+- `Input` - Form fields with bordered icon style and filled state
+- `Button` - Save and Cancel actions (primary and outline variants)
+
+**Component Mapping:**
+```tsx
+// Custom header with text button
+<View style={styles.header}>
+  <TouchableOpacity onPress={handleBack}>
+    <ArrowLeft />
+  </TouchableOpacity>
+  <Text>Nieuwe Klant</Text>
+  <TouchableOpacity onPress={handleSave}>
+    <Text style={styles.saveText}>Opslaan</Text>
+  </TouchableOpacity>
+</View>
+
+// Custom client type selection
+<TouchableOpacity
+  style={[styles.tabButton, active && styles.activeTab]}
+  onPress={() => setClientType('business')}
+>
+  <Briefcase />
+  <Text>Zakelijk</Text>
+</TouchableOpacity>
+<TouchableOpacity
+  style={[styles.tabButton, active && styles.activeTab]}
+  onPress={() => setClientType('personal')}
+>
+  <User />
+  <Text>Particulier</Text>
+</TouchableOpacity>
+
+// Form inputs with bordered icons
+<Input
+  placeholder="Voer naam in"
+  leftIcon={<User />}
+  rightIcon={hasValue ? <Close /> : undefined}
+  showRightIcon={hasValue}
+  iconStyle="bordered"
+  state="filled"
+/>
+
+<Input
+  placeholder="voorbeeld@email.com"
+  leftIcon={<Email />}
+  iconStyle="bordered"
+  state="filled"
+  keyboardType="email-address"
+/>
+
+// Action buttons
+<Button variant="primary" size="large" showIcon={false}>
+  Opslaan
+</Button>
+<Button variant="outline" size="large" showIcon={false}>
+  Annuleren
+</Button>
+```
+
+**Screen Structure:**
+- Header with back navigation and save action
+- Client type selection with Zakelijk/Particulier tabs
+- Form fields for name, email, phone, address, and postal code
+- All inputs use bordered icon style with appropriate icons
+- Action buttons for save and cancel
+
+**Form Fields:**
+- **Naam** - Name input with User icon
+- **E-mailadres** - Email input with Email icon
+- **Telefoonnummer** - Phone input with Call icon
+- **Adres** - Address input with Location icon
+- **Postcode en Plaats** - Postal code input with Location icon
+
+**Example Usage:**
+```tsx
+import { NewClientScreen } from '@ui/screens';
+
+export function App() {
+  return <NewClientScreen />;
+}
+```
+
 ## TypeScript
 
 The library is fully typed with TypeScript. All design tokens export their types:
