@@ -155,7 +155,120 @@ import { Search, User, ArrowLeft } from '@ui/icons';
 
 ## Components
 
-*Components will be documented here as they are implemented in Phase 2*
+### Button
+
+Main button component with multiple variants and states.
+
+**Props:**
+- `children: string` - Button text content
+- `variant?: 'primary' | 'secondary' | 'tertiary' | 'outline' | 'text'` - Visual variant (default: 'primary')
+- `size?: 'large' | 'medium'` - Button size (default: 'large')
+- `icon?: React.ReactNode` - Icon to display alongside text
+- `showIcon?: boolean` - Whether to show the icon (default: true)
+- `disabled?: boolean` - Disabled state (default: false)
+- `style?: ViewStyle` - Custom container style
+- `...TouchableOpacityProps` - All standard TouchableOpacity props
+
+**Examples:**
+```tsx
+import { Button, Call } from '@ui';
+
+// Basic usage
+<Button variant="primary" size="large">
+  Primary Button
+</Button>
+
+// With icon
+<Button variant="secondary" icon={<Call />}>
+  Call Now
+</Button>
+
+// Text only variant
+<Button variant="text" showIcon={false}>
+  Text Button
+</Button>
+```
+
+### RoundButton
+
+Circular button component designed for icons.
+
+**Props:**
+- `icon: React.ReactNode` - Icon to display in the button
+- `disabled?: boolean` - Disabled state (default: false)
+- `style?: ViewStyle` - Custom container style
+- `...TouchableOpacityProps` - All standard TouchableOpacity props
+
+**Examples:**
+```tsx
+import { RoundButton, AddUser } from '@ui';
+
+<RoundButton icon={<AddUser />} />
+
+<RoundButton
+  icon={<AddUser />}
+  disabled
+  onPress={() => console.log('pressed')}
+/>
+```
+
+### TabButton
+
+Tab button component with icon and label support.
+
+**Props:**
+- `label: string` - Tab label text
+- `icon?: React.ReactNode` - Icon to display above the label
+- `showIcon?: boolean` - Whether to show the icon (default: true)
+- `active?: boolean` - Active state (default: false)
+- `style?: ViewStyle` - Custom container style
+- `...TouchableOpacityProps` - All standard TouchableOpacity props
+
+**Examples:**
+```tsx
+import { TabButton, User } from '@ui';
+
+<TabButton
+  label="Profile"
+  icon={<User />}
+  active
+/>
+
+<TabButton
+  label="Settings"
+  icon={<User />}
+  showIcon={false}
+  onPress={() => console.log('tab pressed')}
+/>
+```
+
+### TabSelection
+
+Tab selection component with circular indicator and color variants.
+
+**Props:**
+- `label: string` - Selection label text
+- `color?: 'blue' | 'green' | 'yellow' | 'gray'` - Color variant (default: 'blue')
+- `active?: boolean` - Active/selected state (default: false)
+- `style?: ViewStyle` - Custom container style
+- `...TouchableOpacityProps` - All standard TouchableOpacity props
+
+**Examples:**
+```tsx
+import { TabSelection } from '@ui';
+
+<TabSelection
+  label="Option 1"
+  color="blue"
+  active
+/>
+
+<TabSelection
+  label="Option 2"
+  color="green"
+  onPress={() => console.log('selected')}
+/>
+```
 
 ## TypeScript
 

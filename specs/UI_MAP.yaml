@@ -157,8 +157,132 @@ icons:
     description: "Vertical menu (three dots) icon"
 
 # Components
-# Note: Components will be added in Phase 2
-components: []
+components:
+  - name: "Button"
+    import: "@ui/components"
+    file: "src/ui/components/Button/Button.tsx"
+    description: "Main button component with multiple variants"
+    variants:
+      - "primary"
+      - "secondary"
+      - "tertiary"
+      - "outline"
+      - "text"
+    sizes:
+      - "large"
+      - "medium"
+    states:
+      - "default"
+      - "pressed"
+      - "disabled"
+    props:
+      - name: "children"
+        type: "string"
+        required: true
+        description: "Button text content"
+      - name: "variant"
+        type: "'primary' | 'secondary' | 'tertiary' | 'outline' | 'text'"
+        optional: true
+        default: "primary"
+        description: "Visual variant"
+      - name: "size"
+        type: "'large' | 'medium'"
+        optional: true
+        default: "large"
+        description: "Button size"
+      - name: "icon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Icon to display alongside text"
+      - name: "showIcon"
+        type: "boolean"
+        optional: true
+        default: true
+        description: "Whether to show the icon"
+      - name: "disabled"
+        type: "boolean"
+        optional: true
+        default: false
+        description: "Disabled state"
+
+  - name: "RoundButton"
+    import: "@ui/components"
+    file: "src/ui/components/RoundButton/RoundButton.tsx"
+    description: "Circular button component designed for icons"
+    variants: []
+    sizes: ["64px"]
+    states:
+      - "default"
+      - "pressed"
+      - "disabled"
+    props:
+      - name: "icon"
+        type: "React.ReactNode"
+        required: true
+        description: "Icon to display in the button"
+      - name: "disabled"
+        type: "boolean"
+        optional: true
+        default: false
+        description: "Disabled state"
+
+  - name: "TabButton"
+    import: "@ui/components"
+    file: "src/ui/components/TabButton/TabButton.tsx"
+    description: "Tab button component with icon and label support"
+    variants: []
+    sizes: []
+    states:
+      - "active"
+      - "inactive"
+    props:
+      - name: "label"
+        type: "string"
+        required: true
+        description: "Tab label text"
+      - name: "icon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Icon to display above the label"
+      - name: "showIcon"
+        type: "boolean"
+        optional: true
+        default: true
+        description: "Whether to show the icon"
+      - name: "active"
+        type: "boolean"
+        optional: true
+        default: false
+        description: "Active state"
+
+  - name: "TabSelection"
+    import: "@ui/components"
+    file: "src/ui/components/TabSelection/TabSelection.tsx"
+    description: "Tab selection component with circular indicator"
+    variants:
+      - "blue"
+      - "green"
+      - "yellow"
+      - "gray"
+    sizes: []
+    states:
+      - "active"
+      - "inactive"
+    props:
+      - name: "label"
+        type: "string"
+        required: true
+        description: "Selection label text"
+      - name: "color"
+        type: "'blue' | 'green' | 'yellow' | 'gray'"
+        optional: true
+        default: "blue"
+        description: "Color variant"
+      - name: "active"
+        type: "boolean"
+        optional: true
+        default: false
+        description: "Active/selected state"
 
 # Common Icon Props
 icon_props:
