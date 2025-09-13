@@ -6,14 +6,14 @@
  * import { TabSelection } from '@ui/components';
  * 
  * <TabSelection 
- *   label="Option 1" 
+ *   label="Onderhoud" 
  *   color="blue" 
  *   active 
  * />
  * 
  * <TabSelection 
- *   label="Option 2" 
- *   color="green" 
+ *   label="Project" 
+ *   color="yellow" 
  *   onPress={() => console.log('selected')}
  * />
  * ```
@@ -52,11 +52,31 @@ export interface TabSelectionProps extends Omit<TouchableOpacityProps, 'style'> 
   style?: ViewStyle;
 }
 
-const colorMap = {
-  blue: theme.colors.primary.main,
-  green: theme.colors.success.main,
-  yellow: '#FFD700',
-  gray: theme.colors.gray[200],
+const colorConfig = {
+  blue: {
+    border: theme.colors.primary.main,
+    background: 'rgba(66, 133, 243, 0.10)',
+    activeBorder: theme.colors.primary.main,
+    activeBackground: 'rgba(66, 133, 243, 0.10)',
+  },
+  green: {
+    border: 'rgba(76, 175, 80, 0.40)',
+    background: 'rgba(76, 175, 80, 0.10)',
+    activeBorder: theme.colors.success.main,
+    activeBackground: 'rgba(76, 175, 80, 0.10)',
+  },
+  yellow: {
+    border: 'rgba(255, 215, 0, 0.40)',
+    background: 'rgba(255, 215, 0, 0.10)',
+    activeBorder: '#FFD700',
+    activeBackground: 'rgba(255, 215, 0, 0.10)',
+  },
+  gray: {
+    border: 'rgba(209, 213, 219, 0.40)',
+    background: 'rgba(209, 213, 219, 0.10)',
+    activeBorder: theme.colors.gray[200],
+    activeBackground: 'rgba(209, 213, 219, 0.10)',
+  },
 } as const;
 
 export function TabSelection({
@@ -66,60 +86,60 @@ export function TabSelection({
   style,
   ...props
 }: TabSelectionProps) {
+  const config = colorConfig[color];
+  
   const containerStyle = [
     styles.container,
+    {
+      borderColor: active ? config.activeBorder : config.border,
+      backgroundColor: config.background,
+    },
     style,
   ];
 
   const circleStyle = [
     styles.circle,
-    { borderColor: colorMap[color] },
-    active && { backgroundColor: colorMap[color] },
+    {
+      borderColor: active ? config.activeBorder : config.border,
+      backgroundColor: active ? config.activeBorder : 'transparent',
+    },
   ];
 
   return (
     <TouchableOpacity
       style={containerStyle}
-      activeOpacity={0.7}
+      activeOpacity={0.8}
       {...props}
     >
-      <View style={styles.content}>
-        <View style={circleStyle} />
-        <Text style={styles.text}>{label}</Text>
-      </View>
+      <View style={circleStyle} />
+      <Text style={styles.text}>{label}</Text>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: theme.spacing[4],
-    paddingVertical: theme.spacing[3],
-    borderRadius: theme.radius.lg,
-    backgroundColor: 'transparent',
-    minWidth: 100,
-  },
-  
-  content: {
+    flex: 1,
+    height: 48,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: theme.spacing[3],
+    gap: theme.spacing[2],
+    paddingHorizontal: theme.spacing[3],
+    borderRadius: theme.radius.lg,
+    borderWidth: 1,
   },
   
   circle: {
     width: 16,
     height: 16,
-    borderRadius: theme.radius.circle,
+    borderRadius: 8,
     borderWidth: 1,
-    backgroundColor: 'transparent',
   },
   
   text: {
-    fontFamily: theme.typography.fontFamily.inter,
-    fontSize: theme.typography.fontSize.base,
-    fontWeight: theme.typography.fontWeight.medium,
     color: theme.colors.white,
+    fontSize: 16,
+    fontWeight: '500',
     textAlign: 'center',
   },
 });

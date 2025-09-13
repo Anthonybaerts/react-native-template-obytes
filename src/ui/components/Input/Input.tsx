@@ -1,10 +1,10 @@
 /**
  * Input Component
- * @description Search input component from Vakker design system with multiple states and icon styles
+ * @description Input component from Vakker design system with multiple states and multiline support
  * @example
  * ```tsx
  * import { Input } from '@ui/components';
- * import { Search } from '@ui/icons';
+ * import { Search, User } from '@ui/icons';
  * 
  * <Input 
  *   placeholder="Search..." 
@@ -13,11 +13,9 @@
  * />
  * 
  * <Input 
- *   placeholder="Search..." 
- *   leftIcon={<Search />}
- *   iconStyle="bordered"
- *   value={searchText}
- *   onChangeText={setSearchText}
+ *   placeholder="Description..." 
+ *   multiline
+ *   numberOfLines={4}
  * />
  * ```
  */
@@ -69,6 +67,16 @@ export interface InputProps extends Omit<TextInputProps, 'style'> {
   state?: 'default' | 'selected' | 'typing' | 'filled';
   
   /**
+   * Multiline support for textarea
+   */
+  multiline?: boolean;
+  
+  /**
+   * Number of lines for multiline
+   */
+  numberOfLines?: number;
+  
+  /**
    * Custom container style
    */
   containerStyle?: ViewStyle;
@@ -87,6 +95,8 @@ export function Input({
   showRightIcon = false,
   iconStyle = 'simple',
   state: controlledState,
+  multiline = false,
+  numberOfLines = 1,
   containerStyle,
   style,
   value,
@@ -120,16 +130,19 @@ export function Input({
 
   const containerStyles = [
     styles.container,
+    multiline && styles.multilineContainer,
     containerStyle,
   ];
 
   const contentStyles = [
     styles.content,
+    multiline && styles.multilineContent,
   ];
 
   const textInputStyles = [
     styles.textInput,
     styles[`${currentState}Text`],
+    multiline && styles.multilineInput,
     style,
   ];
 
@@ -151,6 +164,9 @@ export function Input({
           placeholder={placeholder}
           placeholderTextColor={getPlaceholderColor(currentState)}
           value={value}
+          multiline={multiline}
+          numberOfLines={numberOfLines}
+          textAlignVertical={multiline ? 'top' : 'center'}
           onFocus={handleFocus}
           onBlur={handleBlur}
           onChangeText={handleChangeText}
@@ -158,7 +174,7 @@ export function Input({
         />
         
         {showRightIcon && rightIcon && (
-          <View style={leftIconContainerStyles}>
+          <View style={[leftIconContainerStyles, multiline && styles.rightIconMultiline]}>
             {rightIcon}
           </View>
         )}
@@ -182,25 +198,42 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   
+  multilineContainer: {
+    // Additional styling for multiline containers
+  },
+  
   content: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing[2],
-    paddingHorizontal: theme.spacing[4],
-    paddingVertical: theme.spacing[3],
+    paddingHorizontal: theme.spacing[3],
+    paddingVertical: theme.spacing[2],
     backgroundColor: theme.colors.gray[800],
-    borderRadius: theme.radius.lg,
-    minHeight: 48,
+    borderRadius: theme.radius.md,
+    borderWidth: 1,
+    borderColor: theme.colors.gray[600],
+    minHeight: 44,
+  },
+  
+  multilineContent: {
+    alignItems: 'flex-start',
+    paddingVertical: theme.spacing[2],
+    minHeight: 88,
   },
   
   textInput: {
     flex: 1,
-    fontFamily: theme.typography.fontFamily.inter,
-    fontSize: theme.typography.fontSize.sm,
-    fontWeight: theme.typography.fontWeight.normal,
+    fontFamily: 'Inter',
+    fontSize: 14,
+    fontWeight: '400',
     lineHeight: 20,
     color: theme.colors.gray[400],
     padding: 0, // Remove default padding
+  },
+  
+  multilineInput: {
+    minHeight: 60,
+    textAlignVertical: 'top',
   },
   
   // Icon containers
@@ -211,10 +244,15 @@ const styles = StyleSheet.create({
   iconBordered: {
     width: 24,
     height: 24,
-    borderRadius: theme.radius.circle,
+    borderRadius: 12,
     backgroundColor: theme.colors.primary['20'],
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  
+  rightIconMultiline: {
+    alignSelf: 'flex-start',
+    marginTop: theme.spacing[1],
   },
   
   // Text colors for different states
