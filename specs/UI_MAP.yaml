@@ -542,6 +542,73 @@ components:
         optional: true
         description: "Add note handler"
 
+# Screens
+screens:
+  - name: "ClientsScreen"
+    import: "@ui/screens"
+    file: "src/ui/screens/ClientsScreen/ClientsScreen.tsx"
+    description: "Main clients list screen with search functionality, client cards, and navigation"
+    components_used:
+      - name: "Header"
+        purpose: "Screen title display"
+        props_used:
+          - "title: 'Klanten'"
+      - name: "Input"
+        purpose: "Client search functionality"
+        props_used:
+          - "icon: <Search />"
+          - "placeholder: 'Zoek klanten...'"
+          - "value: searchQuery"
+          - "onChangeText: setSearchQuery"
+      - name: "CustomerCard"
+        purpose: "Client information display"
+        props_used:
+          - "title: client.name"
+          - "clientType: client.type"
+          - "contactPerson: client.contactPerson"
+          - "phone: client.phone"
+          - "address: client.address"
+          - "onPress: () => handleClientPress(client.id)"
+      - name: "TabButton"
+        purpose: "Bottom navigation tabs"
+        props_used:
+          - "icon: <Calendar /> or <Group />"
+          - "label: 'Kalender' or 'Klanten'"
+          - "active: boolean"
+          - "onPress: () => handleTabPress(tab)"
+      - name: "RoundButton"
+        purpose: "Floating add client action"
+        props_used:
+          - "icon: <AddUser />"
+          - "onPress: handleAddClient"
+    screen_structure:
+      - "Header with screen title"
+      - "Search input for filtering clients"
+      - "Section header with client count"
+      - "List of client cards with contact information"
+      - "Bottom navigation tabs"
+      - "Floating add button"
+    sample_data:
+      clients:
+        - id: "1"
+          name: "Bakker Appartementen"
+          type: "Zakelijk"
+          contactPerson: "Mevr. Emma Bakker"
+          phone: "+31 6 45678901"
+          address: "Herengracht 89, Amsterdam"
+        - id: "2"
+          name: "De Vries Woonhuis"
+          type: "Particulier"
+          contactPerson: "Dhr. Johan de Vries"
+          phone: "+31 6 34567890"
+          address: "Prinsengracht 45, Amsterdam"
+        - id: "3"
+          name: "Jansen Installatiewerken"
+          type: "Zakelijk"
+          contactPerson: "Mevr. Lisa Jansen"
+          phone: "+31 6 23456789"
+          address: "Keizersgracht 123, Amsterdam"
+
 # Common Icon Props
 icon_props:
   - name: "size"
