@@ -1007,6 +1007,97 @@ screens:
       end_selector: "selected state with blue-60 border"
       duration_card: "centered with clock icon"
 
+  - name: "LoginScreen"
+    import: "@ui/screens"
+    file: "src/ui/screens/LoginScreen/LoginScreen.tsx"
+    description: "Authentication screen with email/password form and logo placeholder for user login"
+    components_used:
+      - name: "Header"
+        purpose: "Screen title display"
+        props_used:
+          - "title: 'Login'"
+      - name: "Input"
+        purpose: "Email and password input fields with icons"
+        props_used:
+          - "placeholder: Dutch placeholder text"
+          - "leftIcon: <Email /> | <Lock />"
+          - "iconStyle: 'simple'"
+          - "keyboardType: 'email-address' (for email)"
+          - "secureTextEntry: true (for password)"
+          - "autoCapitalize: 'none' (for email)"
+          - "autoCorrect: false (for email)"
+          - "value: input value"
+          - "onChangeText: change handler"
+      - name: "Button"
+        purpose: "Login action and forgot password link"
+        props_used:
+          - "variant: 'primary' | 'text'"
+          - "size: 'large'"
+          - "showIcon: false"
+          - "onPress: handler function"
+          - "children: 'Inloggen' | 'Wachtwoord vergeten?'"
+      - name: "Email"
+        purpose: "Email input field icon"
+        props_used:
+          - "width: 20"
+          - "height: 20"
+          - "color: theme.colors.gray[500]"
+      - name: "Lock"
+        purpose: "Password input field icon"
+        props_used:
+          - "width: 20"
+          - "height: 20"
+          - "color: theme.colors.gray[500]"
+    screen_structure:
+      - "Header with 'Login' title"
+      - "Logo placeholder area (dashed border rectangle)"
+      - "Email input field with email icon and Dutch placeholder"
+      - "Password input field with lock icon and secure text entry"
+      - "Primary 'Inloggen' (Login) button"
+      - "Text 'Wachtwoord vergeten?' (Forgot password) link"
+      - "Footer with copyright text"
+    form_fields:
+      - field: "email"
+        component: "Input"
+        label: "E-mailadres"
+        placeholder: "voorbeeld@email.nl"
+        icon: "Email"
+        icon_style: "simple"
+        keyboard_type: "email-address"
+        auto_capitalize: "none"
+        auto_correct: false
+        secure: false
+      - field: "password"
+        component: "Input"
+        label: "Wachtwoord"
+        placeholder: "Voer je wachtwoord in"
+        icon: "Lock"
+        icon_style: "simple"
+        secure: true
+    logo_placeholder:
+      height: 128
+      border: "2px dashed theme.colors.gray[600]"
+      background: "theme.colors.gray[800]"
+      text: "Logo Placeholder"
+      text_color: "theme.colors.gray[500]"
+    actions:
+      - action: "login"
+        component: "Button"
+        variant: "primary"
+        text: "Inloggen"
+      - action: "forgot_password"
+        component: "Button"
+        variant: "text"
+        text: "Wachtwoord vergeten?"
+    sample_data:
+      email: ""
+      password: ""
+    footer:
+      text: "© 2023 Vakker. Voor professionele service planning."
+      color: "theme.colors.gray[500]"
+      size: 12
+      alignment: "center"
+
 # Common Icon Props
 icon_props:
   - name: "size"
