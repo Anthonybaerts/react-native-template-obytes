@@ -286,41 +286,207 @@ Search input component with multiple states and icon styles.
 - `style?: ViewStyle` - Custom input style
 - `...TextInputProps` - All standard TextInput props
 
-**States:**
-- **Default**: Initial state with gray placeholder
-- **Selected**: Same as default (focus without typing)
-- **Typing**: White text while user is typing
-- **Filled**: White text when input has content
-
-**Icon Styles:**
-- **Simple**: Icon displayed as-is
-- **Bordered**: Icon wrapped in blue circular background
-
 **Examples:**
 ```tsx
 import { Input, Search } from '@ui';
 
-// Basic search input
-<Input
-  placeholder="Search..."
-  leftIcon={<Search />}
-  iconStyle="simple"
-/>
-
-// Bordered icon style
 <Input
   placeholder="Search..."
   leftIcon={<Search />}
   iconStyle="bordered"
-  value={searchText}
-  onChangeText={setSearchText}
 />
+```
 
-// Controlled state
-<Input
-  placeholder="Enter text..."
-  leftIcon={<Search />}
-  state="filled"
+### Header
+
+Navigation header with back button, title, and menu actions.
+
+**Props:**
+- `title: string` - Header title text
+- `leftIcon?: React.ReactNode` - Left side icon (usually back arrow)
+- `rightIcon?: React.ReactNode` - Right side icon (usually menu or action)
+- `onLeftPress?: () => void` - Handler for left icon press
+- `onRightPress?: () => void` - Handler for right icon press
+- `style?: ViewStyle` - Custom container style
+
+**Examples:**
+```tsx
+import { Header, ArrowLeft, ThreeDotsVertical } from '@ui';
+
+<Header
+  title="Contact Details"
+  leftIcon={<ArrowLeft />}
+  rightIcon={<ThreeDotsVertical />}
+  onLeftPress={() => navigation.goBack()}
+/>
+```
+
+### Card
+
+Base card container component.
+
+**Props:**
+- `children: React.ReactNode` - Card content
+- `style?: ViewStyle` - Custom container style
+- `padding?: keyof typeof theme.spacing` - Card padding (default: 4)
+
+**Examples:**
+```tsx
+import { Card } from '@ui';
+
+<Card>
+  <Text>Card content</Text>
+</Card>
+```
+
+### ContactDetailsCard
+
+Contact details card with edit functionality.
+
+**Props:**
+- `title: string` - Card title
+- `titleIcon?: React.ReactNode` - Title icon
+- `editIcon?: React.ReactNode` - Edit icon
+- `items: ContactDetailsItem[]` - Contact details items
+- `onEdit?: () => void` - Edit button press handler
+- `style?: ViewStyle` - Custom container style
+
+**Examples:**
+```tsx
+import { ContactDetailsCard, ContactCard, User, Call, Pencil } from '@ui';
+
+<ContactDetailsCard
+  title="Contact Details"
+  titleIcon={<ContactCard />}
+  editIcon={<Pencil />}
+  onEdit={() => console.log('edit')}
+  items={[
+    { icon: <User />, label: "Contact Person", text: "John Doe" },
+    { icon: <Call />, label: "Phone", text: "(555) 123-4567" },
+  ]}
+/>
+```
+
+### CustomerCard
+
+Customer/client card with navigation.
+
+**Props:**
+- `title: string` - Card title
+- `subtitle?: string` - Subtitle text
+- `subtitleIcon?: React.ReactNode` - Subtitle icon
+- `chevronIcon?: React.ReactNode` - Navigation/chevron icon
+- `items: CustomerItem[]` - Customer items
+- `onPress?: () => void` - Card press handler
+- `style?: ViewStyle` - Custom container style
+
+**Examples:**
+```tsx
+import { CustomerCard, Briefcase, User, ChevronRight } from '@ui';
+
+<CustomerCard
+  title="Enterprise Client"
+  subtitle="Business Services"
+  subtitleIcon={<Briefcase />}
+  chevronIcon={<ChevronRight />}
+  onPress={() => navigation.navigate('Details')}
+  items={[
+    { icon: <User />, text: "John Smith" },
+  ]}
+/>
+```
+
+### RecentTasksCard
+
+Recent tasks card with task items and tags.
+
+**Props:**
+- `title: string` - Card title
+- `titleIcon?: React.ReactNode` - Title icon
+- `actionText?: string` - Action link text
+- `tasks: TaskItem[]` - Task items
+- `onActionPress?: () => void` - Action press handler
+- `style?: ViewStyle` - Custom container style
+
+**Examples:**
+```tsx
+import { RecentTasksCard, Clock } from '@ui';
+
+<RecentTasksCard
+  title="Recent Tasks"
+  titleIcon={<Clock />}
+  actionText="View All"
+  tasks={[
+    {
+      name: "Follow up call",
+      date: "Jan 15",
+      time: "2:30 PM",
+      color: "blue",
+      tag: { label: "Complete", color: "green" }
+    }
+  ]}
+/>
+```
+
+### NotesCard
+
+Notes card with note items and add note button.
+
+**Props:**
+- `title: string` - Card title
+- `titleIcon?: React.ReactNode` - Title icon
+- `addButtonText?: string` - Add button text (default: "+ Add Note")
+- `notes: NoteItem[]` - Note items
+- `onAddNote?: () => void` - Add note handler
+- `style?: ViewStyle` - Custom container style
+
+**Examples:**
+```tsx
+import { NotesCard, Pencil } from '@ui';
+
+<NotesCard
+  title="Notes"
+  titleIcon={<Pencil />}
+  onAddNote={() => console.log('add note')}
+  notes={[
+    { text: "Client meeting went well", date: "Jan 15, 2024" }
+  ]}
+/>
+```
+
+### Tag
+
+Tag/label component with color variants.
+
+**Props:**
+- `label: string` - Tag label text
+- `color?: 'blue' | 'green' | 'yellow' | 'gray'` - Tag color variant (default: 'blue')
+- `style?: ViewStyle` - Custom container style
+
+**Examples:**
+```tsx
+import { Tag } from '@ui';
+
+<Tag label="Completed" color="green" />
+<Tag label="Pending" color="yellow" />
+```
+
+### Note
+
+Note item with text and date.
+
+**Props:**
+- `text: string` - Note text content
+- `date: string` - Note date
+- `style?: ViewStyle` - Custom container style
+
+**Examples:**
+```tsx
+import { Note } from '@ui';
+
+<Note
+  text="Client meeting went well"
+  date="Jan 15, 2024"
 />
 ```
 

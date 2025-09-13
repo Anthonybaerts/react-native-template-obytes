@@ -335,6 +335,213 @@ components:
         optional: true
         description: "Custom container style"
 
+  - name: "Header"
+    import: "@ui/components"
+    file: "src/ui/components/Header/Header.tsx"
+    description: "Navigation header with back button, title, and menu actions"
+    variants: []
+    sizes: []
+    states: []
+    props:
+      - name: "title"
+        type: "string"
+        required: true
+        description: "Header title text"
+      - name: "leftIcon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Left side icon (usually back arrow)"
+      - name: "rightIcon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Right side icon (usually menu or action)"
+      - name: "onLeftPress"
+        type: "() => void"
+        optional: true
+        description: "Handler for left icon press"
+      - name: "onRightPress"
+        type: "() => void"
+        optional: true
+        description: "Handler for right icon press"
+
+  - name: "Card"
+    import: "@ui/components"
+    file: "src/ui/components/Card/Card.tsx"
+    description: "Base card container component"
+    variants: []
+    sizes: []
+    states: []
+    props:
+      - name: "children"
+        type: "React.ReactNode"
+        required: true
+        description: "Card content"
+      - name: "padding"
+        type: "keyof typeof theme.spacing"
+        optional: true
+        default: "4"
+        description: "Card padding"
+
+  - name: "Tag"
+    import: "@ui/components"
+    file: "src/ui/components/Tag/Tag.tsx"
+    description: "Tag/label component with color variants"
+    variants:
+      - "blue"
+      - "green"
+      - "yellow"
+      - "gray"
+    sizes: []
+    states: []
+    props:
+      - name: "label"
+        type: "string"
+        required: true
+        description: "Tag label text"
+      - name: "color"
+        type: "'blue' | 'green' | 'yellow' | 'gray'"
+        optional: true
+        default: "blue"
+        description: "Tag color variant"
+
+  - name: "Note"
+    import: "@ui/components"
+    file: "src/ui/components/Note/Note.tsx"
+    description: "Note item with text and date"
+    variants: []
+    sizes: []
+    states: []
+    props:
+      - name: "text"
+        type: "string"
+        required: true
+        description: "Note text content"
+      - name: "date"
+        type: "string"
+        required: true
+        description: "Note date"
+
+  - name: "ContactDetailsCard"
+    import: "@ui/components"
+    file: "src/ui/components/ContactDetailsCard/ContactDetailsCard.tsx"
+    description: "Contact details card with edit functionality"
+    variants: []
+    sizes: []
+    states: []
+    props:
+      - name: "title"
+        type: "string"
+        required: true
+        description: "Card title"
+      - name: "titleIcon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Title icon"
+      - name: "editIcon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Edit icon"
+      - name: "items"
+        type: "ContactDetailsItem[]"
+        required: true
+        description: "Contact details items"
+      - name: "onEdit"
+        type: "() => void"
+        optional: true
+        description: "Edit button press handler"
+
+  - name: "CustomerCard"
+    import: "@ui/components"
+    file: "src/ui/components/CustomerCard/CustomerCard.tsx"
+    description: "Customer/client card with navigation"
+    variants: []
+    sizes: []
+    states: []
+    props:
+      - name: "title"
+        type: "string"
+        required: true
+        description: "Card title"
+      - name: "subtitle"
+        type: "string"
+        optional: true
+        description: "Subtitle text"
+      - name: "subtitleIcon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Subtitle icon"
+      - name: "chevronIcon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Navigation/chevron icon"
+      - name: "items"
+        type: "CustomerItem[]"
+        required: true
+        description: "Customer items"
+      - name: "onPress"
+        type: "() => void"
+        optional: true
+        description: "Card press handler"
+
+  - name: "RecentTasksCard"
+    import: "@ui/components"
+    file: "src/ui/components/RecentTasksCard/RecentTasksCard.tsx"
+    description: "Recent tasks card with task items and tags"
+    variants: []
+    sizes: []
+    states: []
+    props:
+      - name: "title"
+        type: "string"
+        required: true
+        description: "Card title"
+      - name: "titleIcon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Title icon"
+      - name: "actionText"
+        type: "string"
+        optional: true
+        description: "Action link text"
+      - name: "tasks"
+        type: "TaskItem[]"
+        required: true
+        description: "Task items"
+      - name: "onActionPress"
+        type: "() => void"
+        optional: true
+        description: "Action press handler"
+
+  - name: "NotesCard"
+    import: "@ui/components"
+    file: "src/ui/components/NotesCard/NotesCard.tsx"
+    description: "Notes card with note items and add note button"
+    variants: []
+    sizes: []
+    states: []
+    props:
+      - name: "title"
+        type: "string"
+        required: true
+        description: "Card title"
+      - name: "titleIcon"
+        type: "React.ReactNode"
+        optional: true
+        description: "Title icon"
+      - name: "addButtonText"
+        type: "string"
+        optional: true
+        default: "+ Add Note"
+        description: "Add button text"
+      - name: "notes"
+        type: "NoteItem[]"
+        required: true
+        description: "Note items"
+      - name: "onAddNote"
+        type: "() => void"
+        optional: true
+        description: "Add note handler"
+
 # Common Icon Props
 icon_props:
   - name: "size"
