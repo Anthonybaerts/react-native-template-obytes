@@ -4,3 +4,4 @@
  */
 
 export * from './ClientsScreen';
+export * from './ClientInfoScreen';
