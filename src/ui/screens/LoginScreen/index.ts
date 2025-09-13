@@ -4,4 +4,4 @@
  */
 
 export { LoginScreen } from './LoginScreen';
-export type { } from './LoginScreen';
+export type {} from './LoginScreen';

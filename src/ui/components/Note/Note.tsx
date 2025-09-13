@@ -4,8 +4,8 @@
  * @example
  * ```tsx
  * import { Note } from '@ui/components';
- * 
- * <Note 
+ *
+ * <Note
  *   text="This is a note about the client meeting"
  *   date="Jan 15, 2024"
  * />
@@ -13,12 +13,7 @@
  */
 
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ViewStyle,
-} from 'react-native';
+import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { theme } from '../../tokens';
 
 export interface NoteProps {
@@ -26,23 +21,19 @@ export interface NoteProps {
    * Note text content
    */
   text: string;
-  
+
   /**
    * Note date
    */
   date: string;
-  
+
   /**
    * Custom container style
    */
   style?: ViewStyle;
 }
 
-export function Note({
-  text,
-  date,
-  style,
-}: NoteProps) {
+export function Note({ text, date, style }: NoteProps) {
   return (
     <View style={[styles.container, style]}>
       <Text style={styles.text}>{text}</Text>
@@ -60,7 +51,7 @@ const styles = StyleSheet.create({
     padding: theme.spacing[3],
     gap: theme.spacing[2],
   },
-  
+
   text: {
     color: theme.colors.white,
     fontSize: theme.typography.fontSize.sm,
@@ -68,7 +59,7 @@ const styles = StyleSheet.create({
     fontWeight: theme.typography.fontWeight.normal,
     lineHeight: 20,
   },
-  
+
   date: {
     color: theme.colors.gray[500],
     fontSize: theme.typography.fontSize.xs,

@@ -5,8 +5,8 @@
  * ```tsx
  * import { ContactDetailsCard } from '@ui/components';
  * import { ContactCard, User, Call, Email, Location, Pencil } from '@ui/icons';
- * 
- * <ContactDetailsCard 
+ *
+ * <ContactDetailsCard
  *   title="Contact Details"
  *   onEdit={() => console.log('edit')}
  *   items={[
@@ -43,27 +43,27 @@ export interface ContactDetailsCardProps {
    * Card title
    */
   title: string;
-  
+
   /**
    * Title icon
    */
   titleIcon?: React.ReactNode;
-  
+
   /**
    * Edit icon
    */
   editIcon?: React.ReactNode;
-  
+
   /**
    * Contact details items
    */
   items: ContactDetailsItem[];
-  
+
   /**
    * Edit button press handler
    */
   onEdit?: () => void;
-  
+
   /**
    * Custom container style
    */
@@ -85,17 +85,14 @@ export function ContactDetailsCard({
           {titleIcon}
           <Text style={styles.title}>{title}</Text>
         </View>
-        
+
         {editIcon && onEdit && (
-          <TouchableOpacity
-            onPress={onEdit}
-            activeOpacity={0.7}
-          >
+          <TouchableOpacity onPress={onEdit} activeOpacity={0.7}>
             {editIcon}
           </TouchableOpacity>
         )}
       </View>
-      
+
       <View style={styles.content}>
         {items.map((item, index) => (
           <CardItem
@@ -116,27 +113,27 @@ const styles = StyleSheet.create({
   container: {
     gap: theme.spacing[4],
   },
-  
+
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  
+
   titleSection: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing[2],
     flex: 1,
   },
-  
+
   title: {
     color: theme.colors.white,
     fontSize: theme.typography.fontSize.base,
     fontFamily: theme.typography.fontFamily.inter,
     fontWeight: theme.typography.fontWeight.semibold,
   },
-  
+
   content: {
     gap: theme.spacing[3],
   },

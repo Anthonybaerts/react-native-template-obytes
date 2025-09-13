@@ -19,28 +19,40 @@ const ICON_MAP: Record<Color, React.ComponentType<any>> = {
   green: Calendar,
 };
 
-export function EventBlock({ title, color = 'blue', onPress, pressed = false }: EventBlockProps) {
+export function EventBlock({
+  title,
+  color = 'blue',
+  onPress,
+  pressed = false,
+}: EventBlockProps) {
   const Icon = ICON_MAP[color];
   const borderColor =
     color === 'yellow'
       ? theme.colors.warning.main
       : color === 'green'
-      ? theme.colors.success.main
-      : theme.colors.primary.main;
+        ? theme.colors.success.main
+        : theme.colors.primary.main;
 
   const background =
     color === 'yellow'
-      ? theme.colors.warning['20'] ?? 'rgba(255,215,0,0.2)'
+      ? (theme.colors.warning['20'] ?? 'rgba(255,215,0,0.2)')
       : color === 'green'
-      ? theme.colors.success['20']
-      : theme.colors.primary['20'];
+        ? theme.colors.success['20']
+        : theme.colors.primary['20'];
 
   return (
     <TouchableOpacity
       accessibilityRole="button"
       activeOpacity={0.8}
       onPress={onPress}
-      style={[styles.wrapper, { backgroundColor: background, borderLeftColor: borderColor, opacity: pressed ? 0.9 : 1 }]}
+      style={[
+        styles.wrapper,
+        {
+          backgroundColor: background,
+          borderLeftColor: borderColor,
+          opacity: pressed ? 0.9 : 1,
+        },
+      ]}
     >
       <Icon width={20} height={20} />
       <Text numberOfLines={1} style={styles.title}>

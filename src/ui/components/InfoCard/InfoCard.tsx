@@ -4,7 +4,7 @@
  * @example
  * ```tsx
  * import { InfoCard } from '@ui/components';
- * 
+ *
  * <InfoCard text="Duur: 1 uur" />
  * ```
  */
@@ -19,7 +19,7 @@ export interface InfoCardProps {
    * Text to display
    */
   text: string;
-  
+
   /**
    * Custom icon (defaults to Clock)
    */

@@ -5,7 +5,7 @@ import {
   Input,
   CustomerCard,
   TabButton,
-  RoundButton
+  RoundButton,
 } from '../../components';
 import {
   Search,
@@ -16,7 +16,7 @@ import {
   User,
   Call,
   Location,
-  ChevronRight
+  ChevronRight,
 } from '../../icons';
 import { theme } from '../../tokens';
 
@@ -36,7 +36,7 @@ export function ClientsScreen() {
       address: 'Herengracht 89, Amsterdam',
     },
     {
-      id: '2', 
+      id: '2',
       name: 'De Vries Woonhuis',
       type: 'Particulier',
       contactPerson: 'Dhr. Johan de Vries',
@@ -45,7 +45,7 @@ export function ClientsScreen() {
     },
     {
       id: '3',
-      name: 'Jansen Installatiewerken', 
+      name: 'Jansen Installatiewerken',
       type: 'Zakelijk',
       contactPerson: 'Mevr. Lisa Jansen',
       phone: '+31 6 23456789',
@@ -72,7 +72,7 @@ export function ClientsScreen() {
     <SafeAreaView style={styles.container}>
       {/* Context: Main header with screen title */}
       <Header title="Klanten" />
-      
+
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.searchSection}>
           {/* Context: Search input for filtering clients */}
@@ -107,9 +107,15 @@ export function ClientsScreen() {
               chevronIcon={<ChevronRight width={20} height={20} />}
               onPress={() => handleClientPress(client.id)}
               items={[
-                { icon: <User width={16} height={16} />, text: client.contactPerson },
+                {
+                  icon: <User width={16} height={16} />,
+                  text: client.contactPerson,
+                },
                 { icon: <Call width={16} height={16} />, text: client.phone },
-                { icon: <Location width={16} height={16} />, text: client.address },
+                {
+                  icon: <Location width={16} height={16} />,
+                  text: client.address,
+                },
               ]}
             />
           ))}

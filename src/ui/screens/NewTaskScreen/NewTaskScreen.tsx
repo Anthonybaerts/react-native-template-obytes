@@ -10,7 +10,14 @@
 
 import * as React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { Header, HourSelector, InfoCard, Input, TabSelection, Button } from '../../components';
+import {
+  Header,
+  HourSelector,
+  InfoCard,
+  Input,
+  TabSelection,
+  Button,
+} from '../../components';
 import { ArrowLeft, User, Close, Pencil } from '../../icons';
 import { theme } from '../../tokens';
 
@@ -51,7 +58,6 @@ export function NewTaskScreen({
   onClientChange,
   onDescriptionChange,
 }: Props) {
-  
   const workTypes = [
     { id: 'maintenance', label: 'Onderhoud', color: 'blue' as const },
     { id: 'project', label: 'Project', color: 'yellow' as const },
@@ -61,7 +67,10 @@ export function NewTaskScreen({
 
   return (
     <View style={styles.container}>
-      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.content}>
           {/* Header Section */}
           <View style={styles.headerSection}>
@@ -73,7 +82,7 @@ export function NewTaskScreen({
               onLeftPress={onBack}
               onRightPress={onSave}
             />
-            
+
             {/* Date Header */}
             <View style={styles.dateHeader}>
               <Text style={styles.dateText}>{selectedDate}</Text>
@@ -89,9 +98,9 @@ export function NewTaskScreen({
                   time={startTime}
                   onPress={onStartTimePress}
                 />
-                
+
                 <View style={styles.timeDivider} />
-                
+
                 <HourSelector
                   label="Eindtijd"
                   time={endTime}
@@ -99,7 +108,7 @@ export function NewTaskScreen({
                   onPress={onEndTimePress}
                 />
               </View>
-              
+
               <InfoCard text={duration} />
             </View>
           </View>
@@ -112,7 +121,13 @@ export function NewTaskScreen({
               <Input
                 placeholder="Zoek of selecteer een klant"
                 leftIcon={<User width={16} height={16} color="#2774F1" />}
-                rightIcon={<Close width={20} height={20} color={theme.colors.gray[500]} />}
+                rightIcon={
+                  <Close
+                    width={20}
+                    height={20}
+                    color={theme.colors.gray[500]}
+                  />
+                }
                 iconStyle="bordered"
                 showRightIcon={clientQuery.length > 0}
                 value={clientQuery}
@@ -124,22 +139,30 @@ export function NewTaskScreen({
             <View style={styles.fieldGroup}>
               <View style={styles.workTypeHeader}>
                 <Text style={styles.fieldLabel}>Type Werk</Text>
-                <Pencil width={20} height={20} color={theme.colors.primary.main} />
+                <Pencil
+                  width={20}
+                  height={20}
+                  color={theme.colors.primary.main}
+                />
               </View>
-              
+
               <View style={styles.workTypeGrid}>
                 <View style={styles.workTypeRow}>
                   <TabSelection
                     label={workTypes[0].label}
                     color={workTypes[0].color}
                     active={selectedWorkType === workTypes[0].id}
-                    onPress={() => onWorkTypeSelect?.(workTypes[0].id as WorkType)}
+                    onPress={() =>
+                      onWorkTypeSelect?.(workTypes[0].id as WorkType)
+                    }
                   />
                   <TabSelection
                     label={workTypes[1].label}
                     color={workTypes[1].color}
                     active={selectedWorkType === workTypes[1].id}
-                    onPress={() => onWorkTypeSelect?.(workTypes[1].id as WorkType)}
+                    onPress={() =>
+                      onWorkTypeSelect?.(workTypes[1].id as WorkType)
+                    }
                   />
                 </View>
                 <View style={styles.workTypeRow}>
@@ -147,13 +170,17 @@ export function NewTaskScreen({
                     label={workTypes[2].label}
                     color={workTypes[2].color}
                     active={selectedWorkType === workTypes[2].id}
-                    onPress={() => onWorkTypeSelect?.(workTypes[2].id as WorkType)}
+                    onPress={() =>
+                      onWorkTypeSelect?.(workTypes[2].id as WorkType)
+                    }
                   />
                   <TabSelection
                     label={workTypes[3].label}
                     color={workTypes[3].color}
                     active={selectedWorkType === workTypes[3].id}
-                    onPress={() => onWorkTypeSelect?.(workTypes[3].id as WorkType)}
+                    onPress={() =>
+                      onWorkTypeSelect?.(workTypes[3].id as WorkType)
+                    }
                   />
                 </View>
               </View>
@@ -164,7 +191,13 @@ export function NewTaskScreen({
               <Text style={styles.fieldLabel}>Beschrijving</Text>
               <Input
                 placeholder="Korte beschrijving van de taak..."
-                rightIcon={<Close width={20} height={20} color={theme.colors.gray[500]} />}
+                rightIcon={
+                  <Close
+                    width={20}
+                    height={20}
+                    color={theme.colors.gray[500]}
+                  />
+                }
                 showLeftIcon={false}
                 showRightIcon={description.length > 0}
                 multiline

@@ -4,16 +4,16 @@
  * @example
  * ```tsx
  * import { TabSelection } from '@ui/components';
- * 
- * <TabSelection 
- *   label="Onderhoud" 
- *   color="blue" 
- *   active 
+ *
+ * <TabSelection
+ *   label="Onderhoud"
+ *   color="blue"
+ *   active
  * />
- * 
- * <TabSelection 
- *   label="Project" 
- *   color="yellow" 
+ *
+ * <TabSelection
+ *   label="Project"
+ *   color="yellow"
  *   onPress={() => console.log('selected')}
  * />
  * ```
@@ -30,22 +30,23 @@ import {
 } from 'react-native';
 import { theme } from '../../tokens';
 
-export interface TabSelectionProps extends Omit<TouchableOpacityProps, 'style'> {
+export interface TabSelectionProps
+  extends Omit<TouchableOpacityProps, 'style'> {
   /**
    * Selection label text
    */
   label: string;
-  
+
   /**
    * Color variant
    */
   color?: 'blue' | 'green' | 'yellow' | 'gray';
-  
+
   /**
    * Active/selected state
    */
   active?: boolean;
-  
+
   /**
    * Custom container style
    */
@@ -87,7 +88,7 @@ export function TabSelection({
   ...props
 }: TabSelectionProps) {
   const config = colorConfig[color];
-  
+
   const containerStyle = [
     styles.container,
     {
@@ -106,11 +107,7 @@ export function TabSelection({
   ];
 
   return (
-    <TouchableOpacity
-      style={containerStyle}
-      activeOpacity={0.8}
-      {...props}
-    >
+    <TouchableOpacity style={containerStyle} activeOpacity={0.8} {...props}>
       <View style={circleStyle} />
       <Text style={styles.text}>{label}</Text>
     </TouchableOpacity>
@@ -128,14 +125,14 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.lg,
     borderWidth: 1,
   },
-  
+
   circle: {
     width: 16,
     height: 16,
     borderRadius: 8,
     borderWidth: 1,
   },
-  
+
   text: {
     color: theme.colors.white,
     fontSize: 16,

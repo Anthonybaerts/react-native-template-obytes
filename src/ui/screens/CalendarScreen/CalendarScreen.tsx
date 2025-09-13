@@ -11,7 +11,13 @@
 import * as React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Header, TimeSlot } from '../../components';
-import { Calendar, ChevronLeft, ChevronRight, Pencil, Group } from '../../icons';
+import {
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Pencil,
+  Group,
+} from '../../icons';
 import { theme } from '../../tokens';
 
 type Props = {
@@ -42,7 +48,9 @@ export function CalendarScreen({
     { time: '08:00', events: [] },
     {
       time: '09:00',
-      events: [{ id: '3', title: 'De Vries Woonh...', color: 'green' as const }],
+      events: [
+        { id: '3', title: 'De Vries Woonh...', color: 'green' as const },
+      ],
     },
     { time: '10:00', events: [] },
     {
@@ -69,7 +77,7 @@ export function CalendarScreen({
 
         {/* Month Navigation Header */}
         <View style={styles.navigationHeader}>
-          <TouchableOpacity 
+          <TouchableOpacity
             onPress={onPrevMonth}
             style={styles.navButton}
             accessibilityRole="button"
@@ -77,10 +85,10 @@ export function CalendarScreen({
           >
             <ChevronLeft width={28} height={28} color="white" />
           </TouchableOpacity>
-          
+
           <Text style={styles.monthTitle}>{selectedMonth}</Text>
-          
-          <TouchableOpacity 
+
+          <TouchableOpacity
             onPress={onNextMonth}
             style={styles.navButton}
             accessibilityRole="button"
@@ -94,9 +102,15 @@ export function CalendarScreen({
         <View style={styles.calendarPlaceholder}>
           <Calendar width={32} height={36} color={theme.colors.gray[500]} />
           <Text style={styles.placeholderTitle}>Calendar Placeholder</Text>
-          <Text style={styles.placeholderSubtext}>This is where the calendar goes.</Text>
-          <Text style={styles.placeholderSubtext}>Don't make it on your own,</Text>
-          <Text style={styles.placeholderSubtext}>wait for a stage in implementation plan.</Text>
+          <Text style={styles.placeholderSubtext}>
+            This is where the calendar goes.
+          </Text>
+          <Text style={styles.placeholderSubtext}>
+            Don't make it on your own,
+          </Text>
+          <Text style={styles.placeholderSubtext}>
+            wait for a stage in implementation plan.
+          </Text>
         </View>
       </View>
 
@@ -105,7 +119,7 @@ export function CalendarScreen({
         {/* Date Selection */}
         <View style={styles.dateSelection}>
           <Text style={styles.selectedDate}>{selectedDate}</Text>
-          <TouchableOpacity 
+          <TouchableOpacity
             onPress={onDateEdit}
             accessibilityRole="button"
             accessibilityLabel="Edit date"

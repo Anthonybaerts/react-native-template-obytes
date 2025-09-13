@@ -1,29 +1,35 @@
 import * as React from 'react';
-import { View, Text, StyleSheet, ScrollView, SafeAreaView, TouchableOpacity } from 'react-native';
 import {
-  Input,
-  Button
-} from '../../components';
-import { 
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  SafeAreaView,
+  TouchableOpacity,
+} from 'react-native';
+import { Input, Button } from '../../components';
+import {
   ArrowLeft,
   Briefcase,
   User,
   Email,
   Call,
   Location,
-  Close
+  Close,
 } from '../../icons';
 import { theme } from '../../tokens';
 
 // Context: Form screen for adding a new client with type selection and contact details
 export function NewClientScreen() {
-  const [clientType, setClientType] = React.useState<'business' | 'personal'>('personal');
+  const [clientType, setClientType] = React.useState<'business' | 'personal'>(
+    'personal'
+  );
   const [formData, setFormData] = React.useState({
     name: '',
     email: '',
     phone: '',
     address: '',
-    postalCode: ''
+    postalCode: '',
   });
 
   const handleBack = () => {
@@ -42,11 +48,11 @@ export function NewClientScreen() {
   };
 
   const updateField = (field: keyof typeof formData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const clearField = (field: keyof typeof formData) => {
-    setFormData(prev => ({ ...prev, [field]: '' }));
+    setFormData((prev) => ({ ...prev, [field]: '' }));
   };
 
   return (
@@ -58,9 +64,9 @@ export function NewClientScreen() {
             <ArrowLeft width={28} height={28} />
           </TouchableOpacity>
         </View>
-        
+
         <Text style={styles.title}>Nieuwe Klant</Text>
-        
+
         <View style={styles.rightSection}>
           <TouchableOpacity onPress={handleSave}>
             <Text style={styles.saveText}>Opslaan</Text>
@@ -77,15 +83,25 @@ export function NewClientScreen() {
               <TouchableOpacity
                 style={[
                   styles.tabButton,
-                  clientType === 'business' && styles.activeTab
+                  clientType === 'business' && styles.activeTab,
                 ]}
                 onPress={() => setClientType('business')}
               >
-                <Briefcase width={24} height={24} color={clientType === 'business' ? theme.colors.primary.main : theme.colors.gray[500]} />
-                <Text style={[
-                  styles.tabText,
-                  clientType === 'business' && styles.activeTabText
-                ]}>
+                <Briefcase
+                  width={24}
+                  height={24}
+                  color={
+                    clientType === 'business'
+                      ? theme.colors.primary.main
+                      : theme.colors.gray[500]
+                  }
+                />
+                <Text
+                  style={[
+                    styles.tabText,
+                    clientType === 'business' && styles.activeTabText,
+                  ]}
+                >
                   Zakelijk
                 </Text>
               </TouchableOpacity>
@@ -93,15 +109,25 @@ export function NewClientScreen() {
               <TouchableOpacity
                 style={[
                   styles.tabButton,
-                  clientType === 'personal' && styles.activeTab
+                  clientType === 'personal' && styles.activeTab,
                 ]}
                 onPress={() => setClientType('personal')}
               >
-                <User width={24} height={24} color={clientType === 'personal' ? theme.colors.primary.main : theme.colors.gray[500]} />
-                <Text style={[
-                  styles.tabText,
-                  clientType === 'personal' && styles.activeTabText
-                ]}>
+                <User
+                  width={24}
+                  height={24}
+                  color={
+                    clientType === 'personal'
+                      ? theme.colors.primary.main
+                      : theme.colors.gray[500]
+                  }
+                />
+                <Text
+                  style={[
+                    styles.tabText,
+                    clientType === 'personal' && styles.activeTabText,
+                  ]}
+                >
                   Particulier
                 </Text>
               </TouchableOpacity>
@@ -118,7 +144,9 @@ export function NewClientScreen() {
                 value={formData.name}
                 onChangeText={(text) => updateField('name', text)}
                 leftIcon={<User width={16} height={16} />}
-                rightIcon={formData.name ? <Close width={20} height={20} /> : undefined}
+                rightIcon={
+                  formData.name ? <Close width={20} height={20} /> : undefined
+                }
                 showRightIcon={!!formData.name}
                 iconStyle="bordered"
                 state="filled"
@@ -133,7 +161,9 @@ export function NewClientScreen() {
                 value={formData.email}
                 onChangeText={(text) => updateField('email', text)}
                 leftIcon={<Email width={16} height={16} />}
-                rightIcon={formData.email ? <Close width={20} height={20} /> : undefined}
+                rightIcon={
+                  formData.email ? <Close width={20} height={20} /> : undefined
+                }
                 showRightIcon={!!formData.email}
                 iconStyle="bordered"
                 state="filled"
@@ -149,7 +179,9 @@ export function NewClientScreen() {
                 value={formData.phone}
                 onChangeText={(text) => updateField('phone', text)}
                 leftIcon={<Call width={16} height={16} />}
-                rightIcon={formData.phone ? <Close width={20} height={20} /> : undefined}
+                rightIcon={
+                  formData.phone ? <Close width={20} height={20} /> : undefined
+                }
                 showRightIcon={!!formData.phone}
                 iconStyle="bordered"
                 state="filled"
@@ -165,7 +197,11 @@ export function NewClientScreen() {
                 value={formData.address}
                 onChangeText={(text) => updateField('address', text)}
                 leftIcon={<Location width={16} height={16} />}
-                rightIcon={formData.address ? <Close width={20} height={20} /> : undefined}
+                rightIcon={
+                  formData.address ? (
+                    <Close width={20} height={20} />
+                  ) : undefined
+                }
                 showRightIcon={!!formData.address}
                 iconStyle="bordered"
                 state="filled"
@@ -180,7 +216,11 @@ export function NewClientScreen() {
                 value={formData.postalCode}
                 onChangeText={(text) => updateField('postalCode', text)}
                 leftIcon={<Location width={16} height={16} />}
-                rightIcon={formData.postalCode ? <Close width={20} height={20} /> : undefined}
+                rightIcon={
+                  formData.postalCode ? (
+                    <Close width={20} height={20} />
+                  ) : undefined
+                }
                 showRightIcon={!!formData.postalCode}
                 iconStyle="bordered"
                 state="filled"

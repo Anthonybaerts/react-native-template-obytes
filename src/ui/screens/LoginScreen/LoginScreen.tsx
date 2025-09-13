@@ -33,8 +33,8 @@ export function LoginScreen({
 }: Props) {
   return (
     <View style={styles.container}>
-      <ScrollView 
-        style={styles.scrollView} 
+      <ScrollView
+        style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
@@ -56,7 +56,13 @@ export function LoginScreen({
               <Text style={styles.fieldLabel}>E-mailadres</Text>
               <Input
                 placeholder="voorbeeld@email.nl"
-                leftIcon={<Email width={20} height={20} color={theme.colors.gray[500]} />}
+                leftIcon={
+                  <Email
+                    width={20}
+                    height={20}
+                    color={theme.colors.gray[500]}
+                  />
+                }
                 iconStyle="simple"
                 keyboardType="email-address"
                 autoCapitalize="none"
@@ -71,7 +77,9 @@ export function LoginScreen({
               <Text style={styles.fieldLabel}>Wachtwoord</Text>
               <Input
                 placeholder="Voer je wachtwoord in"
-                leftIcon={<Lock width={20} height={20} color={theme.colors.gray[500]} />}
+                leftIcon={
+                  <Lock width={20} height={20} color={theme.colors.gray[500]} />
+                }
                 iconStyle="simple"
                 secureTextEntry
                 value={password}
@@ -90,7 +98,7 @@ export function LoginScreen({
             >
               Inloggen
             </Button>
-            
+
             <Button
               variant="text"
               size="large"

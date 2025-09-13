@@ -4,65 +4,64 @@
  * @example
  * ```tsx
  * import { HourSelector } from '@ui/components';
- * 
- * <HourSelector 
- *   label="Starttijd" 
- *   time="08:00" 
+ *
+ * <HourSelector
+ *   label="Starttijd"
+ *   time="08:00"
  * />
- * 
- * <HourSelector 
- *   label="Eindtijd" 
- *   time="09:00|" 
- *   selected 
+ *
+ * <HourSelector
+ *   label="Eindtijd"
+ *   time="09:00|"
+ *   selected
  * />
  * ```
  */
 
 import * as React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, TouchableOpacityProps } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  TouchableOpacityProps,
+} from 'react-native';
 import { theme } from '../../tokens';
 
-export interface HourSelectorProps extends Omit<TouchableOpacityProps, 'style'> {
+export interface HourSelectorProps
+  extends Omit<TouchableOpacityProps, 'style'> {
   /**
    * Label text (e.g., "Starttijd", "Eindtijd")
    */
   label: string;
-  
+
   /**
    * Time display (e.g., "08:00", "09:00|")
    */
   time: string;
-  
+
   /**
    * Selected state
    */
   selected?: boolean;
-  
+
   /**
    * Custom container style
    */
   style?: any;
 }
 
-export function HourSelector({ 
-  label, 
-  time, 
-  selected = false, 
+export function HourSelector({
+  label,
+  time,
+  selected = false,
   style,
-  ...props 
+  ...props
 }: HourSelectorProps) {
-  const containerStyle = [
-    styles.container,
-    selected && styles.selected,
-    style,
-  ];
+  const containerStyle = [styles.container, selected && styles.selected, style];
 
   return (
-    <TouchableOpacity 
-      style={containerStyle}
-      activeOpacity={0.8}
-      {...props}
-    >
+    <TouchableOpacity style={containerStyle} activeOpacity={0.8} {...props}>
       <Text style={styles.label}>{label}</Text>
       <Text style={styles.time}>{time}</Text>
     </TouchableOpacity>

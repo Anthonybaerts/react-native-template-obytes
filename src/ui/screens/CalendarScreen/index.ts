@@ -4,4 +4,4 @@
  */
 
 export { CalendarScreen } from './CalendarScreen';
-export type { } from './CalendarScreen';
+export type {} from './CalendarScreen';

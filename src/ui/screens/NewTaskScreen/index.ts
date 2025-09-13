@@ -4,4 +4,4 @@
  */
 
 export { NewTaskScreen } from './NewTaskScreen';
-export type { } from './NewTaskScreen';
+export type {} from './NewTaskScreen';

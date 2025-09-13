@@ -4,7 +4,7 @@
  * @example
  * ```tsx
  * import { Tag } from '@ui/components';
- * 
+ *
  * <Tag label="Completed" color="green" />
  * <Tag label="Pending" color="yellow" />
  * <Tag label="Info" color="blue" />
@@ -12,12 +12,7 @@
  */
 
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ViewStyle,
-} from 'react-native';
+import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { theme } from '../../tokens';
 
 export interface TagProps {
@@ -25,12 +20,12 @@ export interface TagProps {
    * Tag label text
    */
   label: string;
-  
+
   /**
    * Tag color variant
    */
   color?: 'blue' | 'green' | 'yellow' | 'gray';
-  
+
   /**
    * Custom container style
    */
@@ -56,24 +51,14 @@ const colorMap = {
   },
 } as const;
 
-export function Tag({
-  label,
-  color = 'blue',
-  style,
-}: TagProps) {
+export function Tag({ label, color = 'blue', style }: TagProps) {
   const colors = colorMap[color];
-  
+
   return (
-    <View 
-      style={[
-        styles.container,
-        { backgroundColor: colors.background },
-        style,
-      ]}
+    <View
+      style={[styles.container, { backgroundColor: colors.background }, style]}
     >
-      <Text style={[styles.text, { color: colors.text }]}>
-        {label}
-      </Text>
+      <Text style={[styles.text, { color: colors.text }]}>{label}</Text>
     </View>
   );
 }
@@ -87,7 +72,7 @@ const styles = StyleSheet.create({
     minHeight: 24,
     justifyContent: 'center',
   },
-  
+
   text: {
     fontFamily: theme.typography.fontFamily.inter,
     fontSize: theme.typography.fontSize.xs,

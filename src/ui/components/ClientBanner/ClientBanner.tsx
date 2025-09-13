@@ -11,7 +11,13 @@ type Props = {
   tagColor?: 'green' | 'blue' | 'gray';
 };
 
-export function ClientBanner({ name, type = '', date, tagLabel, tagColor = 'green' }: Props) {
+export function ClientBanner({
+  name,
+  type = '',
+  date,
+  tagLabel,
+  tagColor = 'green',
+}: Props) {
   return (
     <View style={styles.container}>
       <View style={styles.iconWrap}>
@@ -26,8 +32,30 @@ export function ClientBanner({ name, type = '', date, tagLabel, tagColor = 'gree
       </View>
       {tagLabel ? (
         <View style={styles.tag}>
-          <View style={[styles.dot, { backgroundColor: tagColor === 'green' ? theme.colors.success.main : theme.colors.primary.main }]} />
-          <Text style={[styles.tagText, { color: tagColor === 'green' ? theme.colors.success.main : theme.colors.primary.main }]}>{tagLabel}</Text>
+          <View
+            style={[
+              styles.dot,
+              {
+                backgroundColor:
+                  tagColor === 'green'
+                    ? theme.colors.success.main
+                    : theme.colors.primary.main,
+              },
+            ]}
+          />
+          <Text
+            style={[
+              styles.tagText,
+              {
+                color:
+                  tagColor === 'green'
+                    ? theme.colors.success.main
+                    : theme.colors.primary.main,
+              },
+            ]}
+          >
+            {tagLabel}
+          </Text>
         </View>
       ) : null}
     </View>
@@ -45,7 +73,14 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: theme.colors.gray[700],
   } as any,
-  iconWrap: { width: 64, height: 64, borderRadius: 9999, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.colors.primary['20'] },
+  iconWrap: {
+    width: 64,
+    height: 64,
+    borderRadius: 9999,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: theme.colors.primary['20'],
+  },
   content: { flex: 1 },
   name: { color: theme.colors.white, fontSize: 18, fontWeight: '700' },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },

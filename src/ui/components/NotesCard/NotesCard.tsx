@@ -5,8 +5,8 @@
  * ```tsx
  * import { NotesCard } from '@ui/components';
  * import { Pencil } from '@ui/icons';
- * 
- * <NotesCard 
+ *
+ * <NotesCard
  *   title="Notes"
  *   titleIcon={<Pencil />}
  *   addButtonText="+ Add Note"
@@ -20,12 +20,7 @@
  */
 
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ViewStyle,
-} from 'react-native';
+import { View, Text, StyleSheet, ViewStyle } from 'react-native';
 import { theme } from '../../tokens';
 import { Card } from '../Card';
 import { Note } from '../Note';
@@ -41,27 +36,27 @@ export interface NotesCardProps {
    * Card title
    */
   title: string;
-  
+
   /**
    * Title icon
    */
   titleIcon?: React.ReactNode;
-  
+
   /**
    * Add button text
    */
   addButtonText?: string;
-  
+
   /**
    * Note items
    */
   notes: NoteItem[];
-  
+
   /**
    * Add note handler
    */
   onAddNote?: () => void;
-  
+
   /**
    * Custom container style
    */
@@ -71,7 +66,7 @@ export interface NotesCardProps {
 export function NotesCard({
   title,
   titleIcon,
-  addButtonText = "+ Add Note",
+  addButtonText = '+ Add Note',
   notes,
   onAddNote,
   style,
@@ -84,16 +79,12 @@ export function NotesCard({
           <Text style={styles.title}>{title}</Text>
         </View>
       </View>
-      
+
       <View style={styles.content}>
         {notes.map((note, index) => (
-          <Note
-            key={index}
-            text={note.text}
-            date={note.date}
-          />
+          <Note key={index} text={note.text} date={note.date} />
         ))}
-        
+
         {onAddNote && (
           <Button
             variant="tertiary"
@@ -114,31 +105,31 @@ const styles = StyleSheet.create({
   container: {
     gap: theme.spacing[4],
   },
-  
+
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  
+
   titleSection: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing[2],
     flex: 1,
   },
-  
+
   title: {
     color: theme.colors.white,
     fontSize: theme.typography.fontSize.base,
     fontFamily: theme.typography.fontFamily.inter,
     fontWeight: theme.typography.fontWeight.semibold,
   },
-  
+
   content: {
     gap: theme.spacing[3],
   },
-  
+
   addButton: {
     backgroundColor: theme.colors.primary['20'],
   },

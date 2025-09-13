@@ -11,7 +11,10 @@ export function APIProvider({ children }: { children: React.ReactNode }) {
     useReactQueryDevTools(queryClient);
   } catch (err) {
     // eslint-disable-next-line no-console
-    console.warn('React Query DevTools failed to initialize:', err instanceof Error ? err.message : err);
+    console.warn(
+      'React Query DevTools failed to initialize:',
+      err instanceof Error ? err.message : err
+    );
   }
 
   return (

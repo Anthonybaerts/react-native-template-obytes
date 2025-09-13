@@ -1,15 +1,15 @@
 import * as React from 'react';
 import { View, StyleSheet, ScrollView, SafeAreaView } from 'react-native';
-import { 
-  Header, 
-  Button, 
+import {
+  Header,
+  Button,
   ClientBanner,
   ContactDetailsCard,
   RecentTasksCard,
   NotesCard,
-  Tag
+  Tag,
 } from '../../components';
-import { 
+import {
   ArrowLeft,
   ThreeDotsVertical,
   Call,
@@ -19,11 +19,11 @@ import {
   Pencil,
   Clock,
   User,
-  Location
+  Location,
 } from '../../icons';
 import { theme } from '../../tokens';
 
-// Context: Displays detailed client information with contact details, 
+// Context: Displays detailed client information with contact details,
 // recent tasks, notes, and quick action buttons
 export function ClientInfoScreen() {
   // Sample client data - in real app this would come from props/navigation params
@@ -46,7 +46,7 @@ export function ClientInfoScreen() {
       date: '15 Jan 2024',
       time: '09:00',
       color: 'blue' as const,
-      tag: { label: 'Label', color: 'green' as const }
+      tag: { label: 'Label', color: 'green' as const },
     },
     {
       id: '2',
@@ -54,7 +54,7 @@ export function ClientInfoScreen() {
       date: '22 Jan 2024',
       time: '14:00',
       color: 'yellow' as const,
-      tag: { label: 'Label', color: 'green' as const }
+      tag: { label: 'Label', color: 'green' as const },
     },
     {
       id: '3',
@@ -62,28 +62,44 @@ export function ClientInfoScreen() {
       date: '28 Jan 2024',
       time: '11:00',
       color: 'green' as const,
-      tag: { label: 'Label', color: 'blue' as const }
-    }
+      tag: { label: 'Label', color: 'blue' as const },
+    },
   ];
 
   const notes = [
     {
       id: '1',
       text: 'Voorkeur voor werkzaamheden in de ochtend. Altijd vooraf bellen.',
-      date: '12 Jan 2024'
+      date: '12 Jan 2024',
     },
     {
       id: '2',
       text: 'Sleutels ophalen bij de receptie. Vraag naar Piet.',
-      date: '8 Jan 2024'
-    }
+      date: '8 Jan 2024',
+    },
   ];
 
   const contactDetails = [
-    { icon: <User width={20} height={20} />, label: 'Contact Person', text: clientData.contactPerson },
-    { icon: <Call width={20} height={20} />, label: 'Telefoon', text: clientData.phone },
-    { icon: <Email width={20} height={20} />, label: 'E-mail', text: clientData.email },
-    { icon: <Location width={20} height={20} />, label: 'Adres', text: clientData.address },
+    {
+      icon: <User width={20} height={20} />,
+      label: 'Contact Person',
+      text: clientData.contactPerson,
+    },
+    {
+      icon: <Call width={20} height={20} />,
+      label: 'Telefoon',
+      text: clientData.phone,
+    },
+    {
+      icon: <Email width={20} height={20} />,
+      label: 'E-mail',
+      text: clientData.email,
+    },
+    {
+      icon: <Location width={20} height={20} />,
+      label: 'Adres',
+      text: clientData.address,
+    },
   ];
 
   const handleBack = () => {

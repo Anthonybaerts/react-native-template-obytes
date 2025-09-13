@@ -5,8 +5,8 @@
  * ```tsx
  * import { CustomerCard } from '@ui/components';
  * import { Briefcase, User, Call, Location, ChevronRight } from '@ui/icons';
- * 
- * <CustomerCard 
+ *
+ * <CustomerCard
  *   title="Enterprise Client"
  *   subtitle="Business Services"
  *   subtitleIcon={<Briefcase />}
@@ -43,32 +43,32 @@ export interface CustomerCardProps {
    * Card title
    */
   title: string;
-  
+
   /**
    * Subtitle text
    */
   subtitle?: string;
-  
+
   /**
    * Subtitle icon
    */
   subtitleIcon?: React.ReactNode;
-  
+
   /**
    * Navigation/chevron icon
    */
   chevronIcon?: React.ReactNode;
-  
+
   /**
    * Customer items
    */
   items: CustomerItem[];
-  
+
   /**
    * Card press handler
    */
   onPress?: () => void;
-  
+
   /**
    * Custom container style
    */
@@ -90,19 +90,17 @@ export function CustomerCard({
         <Text style={styles.title}>{title}</Text>
         {chevronIcon}
       </View>
-      
+
       <View style={styles.content}>
         {subtitle && (
           <View style={styles.subtitleRow}>
             {subtitleIcon && (
-              <View style={styles.subtitleIconContainer}>
-                {subtitleIcon}
-              </View>
+              <View style={styles.subtitleIconContainer}>{subtitleIcon}</View>
             )}
             <Text style={styles.subtitle}>{subtitle}</Text>
           </View>
         )}
-        
+
         <View style={styles.itemsContainer}>
           {items.map((item, index) => (
             <CardItem
@@ -120,36 +118,26 @@ export function CustomerCard({
 
   if (onPress) {
     return (
-      <TouchableOpacity
-        onPress={onPress}
-        activeOpacity={0.8}
-        style={style}
-      >
-        <Card style={styles.container}>
-          {content}
-        </Card>
+      <TouchableOpacity onPress={onPress} activeOpacity={0.8} style={style}>
+        <Card style={styles.container}>{content}</Card>
       </TouchableOpacity>
     );
   }
 
-  return (
-    <Card style={[styles.container, style]}>
-      {content}
-    </Card>
-  );
+  return <Card style={[styles.container, style]}>{content}</Card>;
 }
 
 const styles = StyleSheet.create({
   container: {
     gap: theme.spacing[3],
   },
-  
+
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  
+
   title: {
     flex: 1,
     color: theme.colors.white,
@@ -157,17 +145,17 @@ const styles = StyleSheet.create({
     fontFamily: theme.typography.fontFamily.inter,
     fontWeight: theme.typography.fontWeight.semibold,
   },
-  
+
   content: {
     gap: theme.spacing[3],
   },
-  
+
   subtitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing[3],
   },
-  
+
   subtitleIconContainer: {
     width: 32,
     height: 32,
@@ -176,7 +164,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  
+
   subtitle: {
     flex: 1,
     color: theme.colors.gray[200],
@@ -185,7 +173,7 @@ const styles = StyleSheet.create({
     fontWeight: theme.typography.fontWeight.normal,
     lineHeight: 20,
   },
-  
+
   itemsContainer: {
     gap: theme.spacing[2],
   },

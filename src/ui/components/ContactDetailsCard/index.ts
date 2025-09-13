@@ -3,4 +3,7 @@
  */
 
 export { ContactDetailsCard } from './ContactDetailsCard';
-export type { ContactDetailsCardProps, ContactDetailsItem } from './ContactDetailsCard';
+export type {
+  ContactDetailsCardProps,
+  ContactDetailsItem,
+} from './ContactDetailsCard';

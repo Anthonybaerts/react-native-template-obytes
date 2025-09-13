@@ -37,19 +37,19 @@ import { colors } from '@ui/tokens';
 import { colors } from '@ui/tokens';
 
 // Primary colors
-colors.primary.main      // #2774F1
-colors.primary.light     // #4285F3
+colors.primary.main; // #2774F1
+colors.primary.light; // #4285F3
 
 // Success
-colors.success.main      // #4CAF50
+colors.success.main; // #4CAF50
 
 // Grayscale
-colors.gray[900]         // #0F1C2D (darkest)
-colors.gray[100]         // #E5E7EB (lightest)
+colors.gray[900]; // #0F1C2D (darkest)
+colors.gray[100]; // #E5E7EB (lightest)
 
 // Semantic colors
-colors.text.primary      // #0F1C2D
-colors.background.primary // #FFF
+colors.text.primary; // #0F1C2D
+colors.background.primary; // #FFF
 ```
 
 ### Spacing
@@ -57,14 +57,14 @@ colors.background.primary // #FFF
 ```tsx
 import { spacing } from '@ui/tokens';
 
-spacing[1]  // 4px
-spacing[2]  // 8px
-spacing[3]  // 12px
-spacing[4]  // 16px
-spacing[5]  // 20px
-spacing[6]  // 24px
-spacing[8]  // 32px
-spacing[10] // 40px
+spacing[1]; // 4px
+spacing[2]; // 8px
+spacing[3]; // 12px
+spacing[4]; // 16px
+spacing[5]; // 20px
+spacing[6]; // 24px
+spacing[8]; // 32px
+spacing[10]; // 40px
 ```
 
 ### Radius
@@ -72,12 +72,12 @@ spacing[10] // 40px
 ```tsx
 import { radius } from '@ui/tokens';
 
-radius.sm     // 4px
-radius.md     // 6px
-radius.lg     // 8px
-radius.xl     // 12px
-radius.pill   // 9999px
-radius.circle // 9999px
+radius.sm; // 4px
+radius.md; // 6px
+radius.lg; // 8px
+radius.xl; // 12px
+radius.pill; // 9999px
+radius.circle; // 9999px
 ```
 
 ### Typography
@@ -85,15 +85,15 @@ radius.circle // 9999px
 ```tsx
 import { typography } from '@ui/tokens';
 
-typography.fontSize.xs     // 12
-typography.fontSize.sm     // 14
-typography.fontSize.base   // 16
-typography.fontSize.lg     // 18
-typography.fontSize.xl     // 20
+typography.fontSize.xs; // 12
+typography.fontSize.sm; // 14
+typography.fontSize.base; // 16
+typography.fontSize.lg; // 18
+typography.fontSize.xl; // 20
 
-typography.fontWeight.normal   // '400'
-typography.fontWeight.semibold // '600'
-typography.fontWeight.bold     // '700'
+typography.fontWeight.normal; // '400'
+typography.fontWeight.semibold; // '600'
+typography.fontWeight.bold; // '700'
 ```
 
 ## Icons
@@ -111,6 +111,7 @@ All icons are React Native SVG components with consistent props:
 ### Available Icons
 
 #### Navigation & Actions
+
 - `Search` - Search icon (default: 20x20, #D1D5DB)
 - `ArrowLeft` - Left arrow (default: 28x28, white)
 - `ChevronRight` - Right chevron (default: 20x20, #4285F3)
@@ -118,16 +119,19 @@ All icons are React Native SVG components with consistent props:
 - `Close` - X icon (default: 16x16, #9CA3AF)
 
 #### People & Social
+
 - `User` - Single user (default: 16x16, #4285F3)
 - `AddUser` - Add user (default: 28x28, white)
 - `Group` - Multiple users (default: 28x28, #4285F3)
 
 #### Communication
+
 - `Call` - Phone (default: 16x16, #4285F3)
 - `Email` - Mail (default: 24x24, white)
 - `ContactCard` - Business card (default: 20x20, #4285F4)
 
 #### Business & Objects
+
 - `Briefcase` - Work/business (default: 20x20, #4285F3)
 - `Location` - Map pin (default: 16x16, #4285F3)
 - `Calendar` - Date (default: 28x28, #9CA3AF)
@@ -136,6 +140,7 @@ All icons are React Native SVG components with consistent props:
 - `Pencil` - Edit (default: 20x20, #4285F4)
 
 #### Interface
+
 - `ThreeDotsVertical` - Menu (default: 28x28, white)
 
 ### Icon Examples
@@ -160,6 +165,7 @@ import { Search, User, ArrowLeft } from '@ui/icons';
 Main button component with multiple variants and states.
 
 **Props:**
+
 - `children: string` - Button text content
 - `variant?: 'primary' | 'secondary' | 'tertiary' | 'outline' | 'text'` - Visual variant (default: 'primary')
 - `size?: 'large' | 'medium'` - Button size (default: 'large')
@@ -170,6 +176,7 @@ Main button component with multiple variants and states.
 - `...TouchableOpacityProps` - All standard TouchableOpacity props
 
 **Examples:**
+
 ```tsx
 import { Button, Call } from '@ui';
 
@@ -194,12 +201,14 @@ import { Button, Call } from '@ui';
 Circular button component designed for icons.
 
 **Props:**
+
 - `icon: React.ReactNode` - Icon to display in the button
 - `disabled?: boolean` - Disabled state (default: false)
 - `style?: ViewStyle` - Custom container style
 - `...TouchableOpacityProps` - All standard TouchableOpacity props
 
 **Examples:**
+
 ```tsx
 import { RoundButton, AddUser } from '@ui';
 
@@ -217,6 +226,7 @@ import { RoundButton, AddUser } from '@ui';
 Tab button component with icon and label support.
 
 **Props:**
+
 - `label: string` - Tab label text
 - `icon?: React.ReactNode` - Icon to display above the label
 - `showIcon?: boolean` - Whether to show the icon (default: true)
@@ -225,6 +235,7 @@ Tab button component with icon and label support.
 - `...TouchableOpacityProps` - All standard TouchableOpacity props
 
 **Examples:**
+
 ```tsx
 import { TabButton, User } from '@ui';
 
@@ -247,6 +258,7 @@ import { TabButton, User } from '@ui';
 Tab selection component with circular indicator and color variants.
 
 **Props:**
+
 - `label: string` - Selection label text
 - `color?: 'blue' | 'green' | 'yellow' | 'gray'` - Color variant (default: 'blue')
 - `active?: boolean` - Active/selected state (default: false)
@@ -254,6 +266,7 @@ Tab selection component with circular indicator and color variants.
 - `...TouchableOpacityProps` - All standard TouchableOpacity props
 
 **Examples:**
+
 ```tsx
 import { TabSelection } from '@ui';
 
@@ -275,6 +288,7 @@ import { TabSelection } from '@ui';
 Search input component with multiple states and icon styles.
 
 **Props:**
+
 - `placeholder?: string` - Placeholder text (default: 'Placeholder')
 - `leftIcon?: React.ReactNode` - Left side icon
 - `rightIcon?: React.ReactNode` - Right side icon
@@ -287,14 +301,11 @@ Search input component with multiple states and icon styles.
 - `...TextInputProps` - All standard TextInput props
 
 **Examples:**
+
 ```tsx
 import { Input, Search } from '@ui';
 
-<Input
-  placeholder="Search..."
-  leftIcon={<Search />}
-  iconStyle="bordered"
-/>
+<Input placeholder="Search..." leftIcon={<Search />} iconStyle="bordered" />;
 ```
 
 ### Header
@@ -302,6 +313,7 @@ import { Input, Search } from '@ui';
 Navigation header with back button, title, and menu actions.
 
 **Props:**
+
 - `title: string` - Header title text
 - `leftIcon?: React.ReactNode` - Left side icon (usually back arrow)
 - `rightIcon?: React.ReactNode` - Right side icon (usually menu or action)
@@ -310,6 +322,7 @@ Navigation header with back button, title, and menu actions.
 - `style?: ViewStyle` - Custom container style
 
 **Examples:**
+
 ```tsx
 import { Header, ArrowLeft, ThreeDotsVertical } from '@ui';
 
@@ -318,7 +331,7 @@ import { Header, ArrowLeft, ThreeDotsVertical } from '@ui';
   leftIcon={<ArrowLeft />}
   rightIcon={<ThreeDotsVertical />}
   onLeftPress={() => navigation.goBack()}
-/>
+/>;
 ```
 
 ### Card
@@ -326,17 +339,19 @@ import { Header, ArrowLeft, ThreeDotsVertical } from '@ui';
 Base card container component.
 
 **Props:**
+
 - `children: React.ReactNode` - Card content
 - `style?: ViewStyle` - Custom container style
 - `padding?: keyof typeof theme.spacing` - Card padding (default: 4)
 
 **Examples:**
+
 ```tsx
 import { Card } from '@ui';
 
 <Card>
   <Text>Card content</Text>
-</Card>
+</Card>;
 ```
 
 ### ContactDetailsCard
@@ -344,6 +359,7 @@ import { Card } from '@ui';
 Contact details card with edit functionality.
 
 **Props:**
+
 - `title: string` - Card title
 - `titleIcon?: React.ReactNode` - Title icon
 - `editIcon?: React.ReactNode` - Edit icon
@@ -352,6 +368,7 @@ Contact details card with edit functionality.
 - `style?: ViewStyle` - Custom container style
 
 **Examples:**
+
 ```tsx
 import { ContactDetailsCard, ContactCard, User, Call, Pencil } from '@ui';
 
@@ -361,10 +378,10 @@ import { ContactDetailsCard, ContactCard, User, Call, Pencil } from '@ui';
   editIcon={<Pencil />}
   onEdit={() => console.log('edit')}
   items={[
-    { icon: <User />, label: "Contact Person", text: "John Doe" },
-    { icon: <Call />, label: "Phone", text: "(555) 123-4567" },
+    { icon: <User />, label: 'Contact Person', text: 'John Doe' },
+    { icon: <Call />, label: 'Phone', text: '(555) 123-4567' },
   ]}
-/>
+/>;
 ```
 
 ### CustomerCard
@@ -372,6 +389,7 @@ import { ContactDetailsCard, ContactCard, User, Call, Pencil } from '@ui';
 Customer/client card with navigation.
 
 **Props:**
+
 - `title: string` - Card title
 - `subtitle?: string` - Subtitle text
 - `subtitleIcon?: React.ReactNode` - Subtitle icon
@@ -381,6 +399,7 @@ Customer/client card with navigation.
 - `style?: ViewStyle` - Custom container style
 
 **Examples:**
+
 ```tsx
 import { CustomerCard, Briefcase, User, ChevronRight } from '@ui';
 
@@ -390,10 +409,8 @@ import { CustomerCard, Briefcase, User, ChevronRight } from '@ui';
   subtitleIcon={<Briefcase />}
   chevronIcon={<ChevronRight />}
   onPress={() => navigation.navigate('Details')}
-  items={[
-    { icon: <User />, text: "John Smith" },
-  ]}
-/>
+  items={[{ icon: <User />, text: 'John Smith' }]}
+/>;
 ```
 
 ### RecentTasksCard
@@ -401,6 +418,7 @@ import { CustomerCard, Briefcase, User, ChevronRight } from '@ui';
 Recent tasks card with task items and tags.
 
 **Props:**
+
 - `title: string` - Card title
 - `titleIcon?: React.ReactNode` - Title icon
 - `actionText?: string` - Action link text
@@ -409,6 +427,7 @@ Recent tasks card with task items and tags.
 - `style?: ViewStyle` - Custom container style
 
 **Examples:**
+
 ```tsx
 import { RecentTasksCard, Clock } from '@ui';
 
@@ -418,14 +437,14 @@ import { RecentTasksCard, Clock } from '@ui';
   actionText="View All"
   tasks={[
     {
-      name: "Follow up call",
-      date: "Jan 15",
-      time: "2:30 PM",
-      color: "blue",
-      tag: { label: "Complete", color: "green" }
-    }
+      name: 'Follow up call',
+      date: 'Jan 15',
+      time: '2:30 PM',
+      color: 'blue',
+      tag: { label: 'Complete', color: 'green' },
+    },
   ]}
-/>
+/>;
 ```
 
 ### NotesCard
@@ -433,6 +452,7 @@ import { RecentTasksCard, Clock } from '@ui';
 Notes card with note items and add note button.
 
 **Props:**
+
 - `title: string` - Card title
 - `titleIcon?: React.ReactNode` - Title icon
 - `addButtonText?: string` - Add button text (default: "+ Add Note")
@@ -441,6 +461,7 @@ Notes card with note items and add note button.
 - `style?: ViewStyle` - Custom container style
 
 **Examples:**
+
 ```tsx
 import { NotesCard, Pencil } from '@ui';
 
@@ -448,10 +469,8 @@ import { NotesCard, Pencil } from '@ui';
   title="Notes"
   titleIcon={<Pencil />}
   onAddNote={() => console.log('add note')}
-  notes={[
-    { text: "Client meeting went well", date: "Jan 15, 2024" }
-  ]}
-/>
+  notes={[{ text: 'Client meeting went well', date: 'Jan 15, 2024' }]}
+/>;
 ```
 
 ### Tag
@@ -459,11 +478,13 @@ import { NotesCard, Pencil } from '@ui';
 Tag/label component with color variants.
 
 **Props:**
+
 - `label: string` - Tag label text
 - `color?: 'blue' | 'green' | 'yellow' | 'gray'` - Tag color variant (default: 'blue')
 - `style?: ViewStyle` - Custom container style
 
 **Examples:**
+
 ```tsx
 import { Tag } from '@ui';
 
@@ -476,18 +497,17 @@ import { Tag } from '@ui';
 Note item with text and date.
 
 **Props:**
+
 - `text: string` - Note text content
 - `date: string` - Note date
 - `style?: ViewStyle` - Custom container style
 
 **Examples:**
+
 ```tsx
 import { Note } from '@ui';
 
-<Note
-  text="Client meeting went well"
-  date="Jan 15, 2024"
-/>
+<Note text="Client meeting went well" date="Jan 15, 2024" />;
 ```
 
 ## Screens
@@ -499,6 +519,7 @@ Complete screen implementations using Vakker UI components. Each screen demonstr
 Main clients list screen with search functionality, client cards, and navigation.
 
 **Components Used:**
+
 - `Header` - Screen title "Klanten"
 - `Input` - Search input with Search icon
 - `CustomerCard` - Client information display
@@ -506,6 +527,7 @@ Main clients list screen with search functionality, client cards, and navigation
 - `RoundButton` - Floating add client button
 
 **Component Mapping:**
+
 ```tsx
 // Header (title only)
 <Header title="Klanten" />
@@ -549,6 +571,7 @@ Main clients list screen with search functionality, client cards, and navigation
 ```
 
 **Screen Structure:**
+
 - Header with screen title
 - Search input for filtering clients
 - Section header with client count
@@ -557,6 +580,7 @@ Main clients list screen with search functionality, client cards, and navigation
 - Floating add button
 
 **Example Usage:**
+
 ```tsx
 import { ClientsScreen } from '@ui/screens';
 
@@ -570,6 +594,7 @@ export function App() {
 Detailed client information screen with contact details, recent tasks, notes, and quick action buttons.
 
 **Components Used:**
+
 - `Header` - Navigation with back button, client name title, and menu
 - `ClientBanner` - Client information display with status tag
 - `Button` - Action buttons for Call, Email, and Add Task (secondary variant)
@@ -578,6 +603,7 @@ Detailed client information screen with contact details, recent tasks, notes, an
 - `NotesCard` - Client notes with add note functionality
 
 **Component Mapping:**
+
 ```tsx
 // Header with navigation
 <Header
@@ -637,6 +663,7 @@ Detailed client information screen with contact details, recent tasks, notes, an
 ```
 
 **Screen Structure:**
+
 - Header with navigation and client name
 - Client information banner with status tag
 - Action buttons row for quick communication and task creation
@@ -645,6 +672,7 @@ Detailed client information screen with contact details, recent tasks, notes, an
 - Notes card with client notes and add functionality
 
 **Example Usage:**
+
 ```tsx
 import { ClientInfoScreen } from '@ui/screens';
 
@@ -658,12 +686,14 @@ export function App() {
 Form screen for adding a new client with type selection and contact details input fields.
 
 **Components Used:**
+
 - Custom Header - Navigation with back button, title, and save text button
 - Custom Tab Buttons - Client type selection (Zakelijk/Particulier) with icons
 - `Input` - Form fields with bordered icon style and filled state
 - `Button` - Save and Cancel actions (primary and outline variants)
 
 **Component Mapping:**
+
 ```tsx
 // Custom header with text button
 <View style={styles.header}>
@@ -720,6 +750,7 @@ Form screen for adding a new client with type selection and contact details inpu
 ```
 
 **Screen Structure:**
+
 - Header with back navigation and save action
 - Client type selection with Zakelijk/Particulier tabs
 - Form fields for name, email, phone, address, and postal code
@@ -727,6 +758,7 @@ Form screen for adding a new client with type selection and contact details inpu
 - Action buttons for save and cancel
 
 **Form Fields:**
+
 - **Naam** - Name input with User icon
 - **E-mailadres** - Email input with Email icon
 - **Telefoonnummer** - Phone input with Call icon
@@ -734,6 +766,7 @@ Form screen for adding a new client with type selection and contact details inpu
 - **Postcode en Plaats** - Postal code input with Location icon
 
 **Example Usage:**
+
 ```tsx
 import { NewClientScreen } from '@ui/screens';
 
@@ -747,6 +780,7 @@ export function App() {
 Calendar screen displaying monthly overview with time-based schedule and events.
 
 **Components Used:**
+
 - `Header` - Screen title display
 - `TimeSlot` - Individual time slot with events
 - `Calendar` (icon) - Calendar placeholder icon
@@ -755,6 +789,7 @@ Calendar screen displaying monthly overview with time-based schedule and events.
 - `Group` - Bottom navigation icon
 
 **Props:**
+
 - `selectedDate?: string` - Currently selected date (default: "Donderdag, 2 November")
 - `selectedMonth?: string` - Current month display (default: "November 2023")
 - `onDateEdit?: () => void` - Date edit handler
@@ -762,6 +797,7 @@ Calendar screen displaying monthly overview with time-based schedule and events.
 - `onNextMonth?: () => void` - Next month navigation handler
 
 **Examples:**
+
 ```tsx
 import { CalendarScreen } from '@ui/screens';
 
@@ -786,6 +822,7 @@ import { CalendarScreen } from '@ui/screens';
 ```
 
 **Screen Structure:**
+
 - Main header with "Kalender" title
 - Month navigation header with arrows and month/year
 - Calendar placeholder area (dashed border with instructional text)
@@ -794,12 +831,14 @@ import { CalendarScreen } from '@ui/screens';
 - Bottom navigation with active calendar tab
 
 **Event Colors:**
+
 - **Yellow** - Jansen installations
 - **Blue** - Bakker applications
 - **Green** - De Vries housing
 - **Gray** - General client events
 
 **Example Usage:**
+
 ```tsx
 import { CalendarScreen } from '@ui/screens';
 
@@ -813,6 +852,7 @@ export function App() {
 New task creation screen with time selection, client selection, work type options, and description.
 
 **Components Used:**
+
 - `Header` - Navigation with back button and save text button
 - `HourSelector` - Start and end time selection
 - `InfoCard` - Duration display with clock icon
@@ -822,6 +862,7 @@ New task creation screen with time selection, client selection, work type option
 - `ArrowLeft`, `User`, `Close`, `Pencil` - Various icons
 
 **Props:**
+
 - `selectedDate?: string` - Selected date display (default: "Donderdag, 2 November 2023")
 - `startTime?: string` - Start time (default: "08:00")
 - `endTime?: string` - End time (default: "09:00|")
@@ -832,12 +873,14 @@ New task creation screen with time selection, client selection, work type option
 - Various handlers for interactions
 
 **Work Types:**
+
 - **Onderhoud** (Maintenance) - Blue, default active
 - **Project** - Yellow
 - **Klantenbezoek** (Client Visit) - Green
 - **Vrije Taak** (Free Task) - Gray
 
 **Examples:**
+
 ```tsx
 import { NewTaskScreen } from '@ui/screens';
 
@@ -858,6 +901,7 @@ import { NewTaskScreen } from '@ui/screens';
 ```
 
 **Screen Structure:**
+
 - Header with back navigation and "Opslaan" save button
 - Date display header
 - Time selection with start/end selectors and duration info
@@ -867,12 +911,14 @@ import { NewTaskScreen } from '@ui/screens';
 - Action buttons: "Taak Opslaan" (primary) and "Annuleren" (outline)
 
 **Form Fields:**
+
 - **Time Selection** - Visual time pickers with selected state
 - **Client** - Search input with bordered user icon and clear button
 - **Work Type** - Grid of 4 colored options with circle indicators
 - **Description** - Multiline textarea with clear functionality
 
 **Example Usage:**
+
 ```tsx
 import { NewTaskScreen } from '@ui/screens';
 
@@ -886,12 +932,14 @@ export function App() {
 Authentication screen with email/password form and logo placeholder for user login.
 
 **Components Used:**
+
 - `Header` - Screen title display
 - `Input` - Email and password input fields with icons
 - `Button` - Login action and forgot password link
 - `Email`, `Lock` - Input field icons
 
 **Props:**
+
 - `email?: string` - Email input value (default: "")
 - `password?: string` - Password input value (default: "")
 - `onEmailChange?: (email: string) => void` - Email change handler
@@ -900,6 +948,7 @@ Authentication screen with email/password form and logo placeholder for user log
 - `onForgotPassword?: () => void` - Forgot password handler
 
 **Examples:**
+
 ```tsx
 import { LoginScreen } from '@ui/screens';
 
@@ -918,6 +967,7 @@ import { LoginScreen } from '@ui/screens';
 ```
 
 **Screen Structure:**
+
 - Header with "Login" title
 - Logo placeholder area (dashed border rectangle)
 - Email input field with email icon and Dutch placeholder
@@ -927,16 +977,19 @@ import { LoginScreen } from '@ui/screens';
 - Footer with copyright text
 
 **Form Fields:**
+
 - **E-mailadres** - Email input with email icon, placeholder "voorbeeld@email.nl"
 - **Wachtwoord** - Password input with lock icon, placeholder "Voer je wachtwoord in"
 
 **Authentication Features:**
+
 - Secure password input (masked text)
 - Email keyboard type for email field
 - No auto-capitalization/correction for email
 - Simple icon style (no bordered backgrounds)
 
 **Example Usage:**
+
 ```tsx
 import { LoginScreen } from '@ui/screens';
 

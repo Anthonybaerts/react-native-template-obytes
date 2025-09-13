@@ -4,7 +4,7 @@
  * @example
  * ```tsx
  * import { Card } from '@ui/components';
- * 
+ *
  * <Card>
  *   <Text>Card content</Text>
  * </Card>
@@ -12,11 +12,7 @@
  */
 
 import React from 'react';
-import {
-  View,
-  StyleSheet,
-  ViewStyle,
-} from 'react-native';
+import { View, StyleSheet, ViewStyle } from 'react-native';
 import { theme } from '../../tokens';
 
 export interface CardProps {
@@ -24,30 +20,22 @@ export interface CardProps {
    * Card content
    */
   children: React.ReactNode;
-  
+
   /**
    * Custom container style
    */
   style?: ViewStyle;
-  
+
   /**
    * Card padding
    */
   padding?: keyof typeof theme.spacing;
 }
 
-export function Card({
-  children,
-  style,
-  padding = 4,
-}: CardProps) {
+export function Card({ children, style, padding = 4 }: CardProps) {
   return (
-    <View 
-      style={[
-        styles.container,
-        { padding: theme.spacing[padding] },
-        style,
-      ]}
+    <View
+      style={[styles.container, { padding: theme.spacing[padding] }, style]}
     >
       {children}
     </View>

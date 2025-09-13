@@ -5,15 +5,15 @@
  * ```tsx
  * import { Input } from '@ui/components';
  * import { Search, User } from '@ui/icons';
- * 
- * <Input 
- *   placeholder="Search..." 
+ *
+ * <Input
+ *   placeholder="Search..."
  *   leftIcon={<Search />}
  *   iconStyle="simple"
  * />
- * 
- * <Input 
- *   placeholder="Description..." 
+ *
+ * <Input
+ *   placeholder="Description..."
  *   multiline
  *   numberOfLines={4}
  * />
@@ -35,52 +35,52 @@ export interface InputProps extends Omit<TextInputProps, 'style'> {
    * Placeholder text
    */
   placeholder?: string;
-  
+
   /**
    * Left side icon
    */
   leftIcon?: React.ReactNode;
-  
+
   /**
    * Right side icon
    */
   rightIcon?: React.ReactNode;
-  
+
   /**
    * Whether to show the left icon
    */
   showLeftIcon?: boolean;
-  
+
   /**
    * Whether to show the right icon
    */
   showRightIcon?: boolean;
-  
+
   /**
    * Icon style variant
    */
   iconStyle?: 'simple' | 'bordered';
-  
+
   /**
    * Input state
    */
   state?: 'default' | 'selected' | 'typing' | 'filled';
-  
+
   /**
    * Multiline support for textarea
    */
   multiline?: boolean;
-  
+
   /**
    * Number of lines for multiline
    */
   numberOfLines?: number;
-  
+
   /**
    * Custom container style
    */
   containerStyle?: ViewStyle;
-  
+
   /**
    * Custom input style
    */
@@ -109,9 +109,8 @@ export function Input({
   const [hasText, setHasText] = useState(Boolean(value));
 
   // Determine current state
-  const currentState = controlledState || 
-    (hasText ? 'filled' : 
-     isFocused ? 'typing' : 'default');
+  const currentState =
+    controlledState || (hasText ? 'filled' : isFocused ? 'typing' : 'default');
 
   const handleFocus = (e: any) => {
     setIsFocused(true);
@@ -134,10 +133,7 @@ export function Input({
     containerStyle,
   ];
 
-  const contentStyles = [
-    styles.content,
-    multiline && styles.multilineContent,
-  ];
+  const contentStyles = [styles.content, multiline && styles.multilineContent];
 
   const textInputStyles = [
     styles.textInput,
@@ -154,11 +150,9 @@ export function Input({
     <View style={containerStyles}>
       <View style={contentStyles}>
         {showLeftIcon && leftIcon && (
-          <View style={leftIconContainerStyles}>
-            {leftIcon}
-          </View>
+          <View style={leftIconContainerStyles}>{leftIcon}</View>
         )}
-        
+
         <TextInput
           style={textInputStyles}
           placeholder={placeholder}
@@ -172,9 +166,14 @@ export function Input({
           onChangeText={handleChangeText}
           {...props}
         />
-        
+
         {showRightIcon && rightIcon && (
-          <View style={[leftIconContainerStyles, multiline && styles.rightIconMultiline]}>
+          <View
+            style={[
+              leftIconContainerStyles,
+              multiline && styles.rightIconMultiline,
+            ]}
+          >
             {rightIcon}
           </View>
         )}
@@ -197,11 +196,11 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
   },
-  
+
   multilineContainer: {
     // Additional styling for multiline containers
   },
-  
+
   content: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -214,13 +213,13 @@ const styles = StyleSheet.create({
     borderColor: theme.colors.gray[600],
     minHeight: 44,
   },
-  
+
   multilineContent: {
     alignItems: 'flex-start',
     paddingVertical: theme.spacing[2],
     minHeight: 88,
   },
-  
+
   textInput: {
     flex: 1,
     fontFamily: 'Inter',
@@ -230,17 +229,17 @@ const styles = StyleSheet.create({
     color: theme.colors.gray[400],
     padding: 0, // Remove default padding
   },
-  
+
   multilineInput: {
     minHeight: 60,
     textAlignVertical: 'top',
   },
-  
+
   // Icon containers
   iconSimple: {
     // No additional styling for simple icons
   },
-  
+
   iconBordered: {
     width: 24,
     height: 24,
@@ -249,25 +248,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  
+
   rightIconMultiline: {
     alignSelf: 'flex-start',
     marginTop: theme.spacing[1],
   },
-  
+
   // Text colors for different states
   defaultText: {
     color: theme.colors.gray[400], // #ADAEBC
   },
-  
+
   selectedText: {
     color: theme.colors.gray[400], // #ADAEBC (same as default in design)
   },
-  
+
   typingText: {
     color: theme.colors.white,
   },
-  
+
   filledText: {
     color: theme.colors.white,
   },

@@ -1,7 +1,7 @@
 /**
  * Vakker UI Library
  * @fileoverview Main export for the Vakker UI library
- * 
+ *
  * @example
  * ```tsx
  * import { theme, Button, Search } from '@ui';

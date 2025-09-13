@@ -5,15 +5,15 @@
  * ```tsx
  * import { Header } from '@ui/components';
  * import { ArrowLeft, ThreeDotsVertical } from '@ui/icons';
- * 
- * <Header 
+ *
+ * <Header
  *   title="Contact Details"
  *   leftIcon={<ArrowLeft />}
  *   rightIcon={<ThreeDotsVertical />}
  *   onLeftPress={() => navigation.goBack()}
  *   onRightPress={() => showMenu()}
  * />
- * 
+ *
  * <Header
  *   title="Nieuwe Taak"
  *   leftIcon={<ArrowLeft />}
@@ -40,37 +40,37 @@ export interface HeaderProps {
    * Header title text
    */
   title: string;
-  
+
   /**
    * Left side icon (usually back arrow)
    */
   leftIcon?: React.ReactNode;
-  
+
   /**
    * Right side icon (usually menu or action)
    */
   rightIcon?: React.ReactNode;
-  
+
   /**
    * Right side text button (alternative to rightIcon)
    */
   rightText?: string;
-  
+
   /**
    * Color for right text button
    */
   rightTextColor?: string;
-  
+
   /**
    * Handler for left icon press
    */
   onLeftPress?: () => void;
-  
+
   /**
    * Handler for right icon/text press
    */
   onRightPress?: () => void;
-  
+
   /**
    * Custom container style
    */
@@ -100,9 +100,9 @@ export function Header({
           </TouchableOpacity>
         )}
       </View>
-      
+
       <Text style={styles.title}>{title}</Text>
-      
+
       <View style={styles.rightSection}>
         {rightText ? (
           <TouchableOpacity
@@ -138,14 +138,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 0,
     height: 60,
   },
-  
+
   leftSection: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing[2],
   },
-  
+
   rightSection: {
     flex: 1,
     flexDirection: 'row',
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     gap: theme.spacing[2],
   },
-  
+
   title: {
     color: theme.colors.white,
     fontSize: theme.typography.fontSize.xl,
@@ -161,15 +161,15 @@ const styles = StyleSheet.create({
     fontWeight: theme.typography.fontWeight.semibold,
     textAlign: 'center',
   },
-  
+
   iconButton: {
     padding: theme.spacing[1], // Small padding for touch target
   },
-  
+
   textButton: {
     padding: theme.spacing[1],
   },
-  
+
   rightText: {
     fontSize: 14,
     fontWeight: '500',

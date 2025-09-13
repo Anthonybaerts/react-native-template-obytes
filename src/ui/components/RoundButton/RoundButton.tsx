@@ -5,12 +5,12 @@
  * ```tsx
  * import { RoundButton } from '@ui/components';
  * import { AddUser } from '@ui/icons';
- * 
+ *
  * <RoundButton icon={<AddUser />} />
- * 
- * <RoundButton 
- *   icon={<AddUser />} 
- *   disabled 
+ *
+ * <RoundButton
+ *   icon={<AddUser />}
+ *   disabled
  *   onPress={() => console.log('pressed')}
  * />
  * ```
@@ -30,12 +30,12 @@ export interface RoundButtonProps extends Omit<TouchableOpacityProps, 'style'> {
    * Icon to display in the button
    */
   icon: React.ReactNode;
-  
+
   /**
    * Disabled state
    */
   disabled?: boolean;
-  
+
   /**
    * Custom container style
    */
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 4,
   },
-  
+
   disabledContainer: {
     backgroundColor: theme.colors.gray[500],
     shadowOpacity: 0,
