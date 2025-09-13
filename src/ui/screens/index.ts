@@ -1,0 +1,6 @@
+/**
+ * Vakker UI Library - Screens
+ * @fileoverview Screen implementations using Vakker components
+ */
+
+export * from './ClientsScreen';
