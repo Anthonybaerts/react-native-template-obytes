@@ -2,7 +2,7 @@
   "name": "vakker-ui-library",
   "version": "0.1.0",
   "private": false,
-  "main": "src/ui/index.ts",
+  "main": "expo-router/entry",
   "types": "src/ui/index.ts",
   "scripts": {
     "dev": "expo start --web --port 8082",
