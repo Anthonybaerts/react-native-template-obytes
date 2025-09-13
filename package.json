@@ -5,6 +5,8 @@
   "main": "src/ui/index.ts",
   "types": "src/ui/index.ts",
   "scripts": {
+    "dev": "expo start --web --port 8082",
+    "start": "expo start",
     "build": "tsc --build",
     "test": "jest",
     "lint": "eslint . --ext .ts,.tsx",
