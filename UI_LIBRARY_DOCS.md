@@ -565,6 +565,94 @@ export function App() {
 }
 ```
 
+### ClientInfoScreen
+
+Detailed client information screen with contact details, recent tasks, notes, and quick action buttons.
+
+**Components Used:**
+- `Header` - Navigation with back button, client name title, and menu
+- `ClientBanner` - Client information display with status tag
+- `Button` - Action buttons for Call, Email, and Add Task (secondary variant)
+- `ContactDetailsCard` - Contact information with edit functionality
+- `RecentTasksCard` - Task history with status indicators
+- `NotesCard` - Client notes with add note functionality
+
+**Component Mapping:**
+```tsx
+// Header with navigation
+<Header
+  title="Bakker Appartementen"
+  leftIcon={<ArrowLeft />}
+  rightIcon={<ThreeDotsVertical />}
+  onLeftPress={handleBack}
+  onRightPress={handleMenu}
+/>
+
+// Client banner with status
+<ClientBanner
+  name="Bakker Appartementen"
+  type="Zakelijk"
+  date="Sinds 2019"
+  tagLabel="Actief"
+  tagColor="green"
+/>
+
+// Action buttons
+<Button variant="secondary" size="large" icon={<Call />}>
+  Bellen
+</Button>
+<Button variant="secondary" size="large" icon={<Email />}>
+  E-mail
+</Button>
+<Button variant="secondary" size="large" icon={<Add />}>
+  Taak
+</Button>
+
+// Contact details
+<ContactDetailsCard
+  title="Contactgegevens"
+  titleIcon={<ContactCard />}
+  editIcon={<Pencil />}
+  items={contactDetails}
+  onEdit={handleEditContact}
+/>
+
+// Recent tasks
+<RecentTasksCard
+  title="Recente Taken"
+  titleIcon={<Clock />}
+  actionText="All Taken"
+  tasks={recentTasks}
+  onActionPress={handleViewAllTasks}
+/>
+
+// Notes
+<NotesCard
+  title="Notities"
+  titleIcon={<ContactCard />}
+  addButtonText="+ Notitie toevoegen"
+  notes={notes}
+  onAddNote={handleAddNote}
+/>
+```
+
+**Screen Structure:**
+- Header with navigation and client name
+- Client information banner with status tag
+- Action buttons row for quick communication and task creation
+- Contact details card with edit functionality
+- Recent tasks card with task history and status
+- Notes card with client notes and add functionality
+
+**Example Usage:**
+```tsx
+import { ClientInfoScreen } from '@ui/screens';
+
+export function App() {
+  return <ClientInfoScreen />;
+}
+```
+
 ## TypeScript
 
 The library is fully typed with TypeScript. All design tokens export their types:
