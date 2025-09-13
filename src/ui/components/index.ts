@@ -17,3 +17,8 @@ export * from './ContactDetailsCard';
 export * from './CustomerCard';
 export * from './RecentTasksCard';
 export * from './NotesCard';
+export * from './EventBlock';
+export * from './HourSelector';
+export * from './InfoCard';
+export * from './TimeSlot';
+export * from './ClientBanner';
