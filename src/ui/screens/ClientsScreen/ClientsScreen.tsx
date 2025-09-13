@@ -1,17 +1,22 @@
 import * as React from 'react';
 import { View, Text, StyleSheet, ScrollView, SafeAreaView } from 'react-native';
-import { 
-  Header, 
-  Input, 
-  CustomerCard, 
-  TabButton, 
-  RoundButton 
+import {
+  Header,
+  Input,
+  CustomerCard,
+  TabButton,
+  RoundButton
 } from '../../components';
-import { 
-  Search, 
-  Calendar, 
-  Group, 
-  AddUser 
+import {
+  Search,
+  Calendar,
+  Group,
+  AddUser,
+  Briefcase,
+  User,
+  Call,
+  Location,
+  ChevronRight
 } from '../../icons';
 import { theme } from '../../tokens';
 
@@ -97,11 +102,15 @@ export function ClientsScreen() {
             <CustomerCard
               key={client.id}
               title={client.name}
-              clientType={client.type}
-              contactPerson={client.contactPerson}
-              phone={client.phone}
-              address={client.address}
+              subtitle={client.type}
+              subtitleIcon={<Briefcase width={20} height={20} />}
+              chevronIcon={<ChevronRight width={20} height={20} />}
               onPress={() => handleClientPress(client.id)}
+              items={[
+                { icon: <User width={16} height={16} />, text: client.contactPerson },
+                { icon: <Call width={16} height={16} />, text: client.phone },
+                { icon: <Location width={16} height={16} />, text: client.address },
+              ]}
             />
           ))}
         </View>
