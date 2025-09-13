@@ -1,0 +1,186 @@
+# Vakker UI Library - Component Map
+# Machine-readable specification of all UI components, icons, and design tokens
+
+library_name: "Vakker UI Library"
+version: "1.0.0"
+description: "React Native UI library for client management mobile apps"
+
+# Design Tokens
+tokens:
+  colors:
+    import: "@ui/tokens"
+    file: "src/ui/tokens/colors.ts"
+    type: "Colors"
+  spacing:
+    import: "@ui/tokens"
+    file: "src/ui/tokens/spacing.ts"
+    type: "Spacing"
+  radius:
+    import: "@ui/tokens"
+    file: "src/ui/tokens/radius.ts"
+    type: "Radius"
+  typography:
+    import: "@ui/tokens"
+    file: "src/ui/tokens/typography.ts"
+    type: "Typography"
+  theme:
+    import: "@ui/tokens"
+    file: "src/ui/tokens/theme.ts"
+    type: "Theme"
+
+# Icons
+icons:
+  - name: "Search"
+    import: "@ui/icons"
+    file: "src/ui/icons/Search.tsx"
+    default_size: 20
+    default_color: "#D1D5DB"
+    description: "Search icon"
+  
+  - name: "User"
+    import: "@ui/icons"
+    file: "src/ui/icons/User.tsx"
+    default_size: 16
+    default_color: "#4285F3"
+    description: "Single user icon"
+  
+  - name: "AddUser"
+    import: "@ui/icons"
+    file: "src/ui/icons/AddUser.tsx"
+    default_size: 28
+    default_color: "white"
+    description: "Add user icon"
+  
+  - name: "Call"
+    import: "@ui/icons"
+    file: "src/ui/icons/Call.tsx"
+    default_size: 16
+    default_color: "#4285F3"
+    description: "Phone call icon"
+  
+  - name: "Briefcase"
+    import: "@ui/icons"
+    file: "src/ui/icons/Briefcase.tsx"
+    default_size: 20
+    default_color: "#4285F3"
+    description: "Work/business icon"
+  
+  - name: "Location"
+    import: "@ui/icons"
+    file: "src/ui/icons/Location.tsx"
+    default_size: 16
+    default_color: "#4285F3"
+    description: "Map pin/location icon"
+  
+  - name: "Group"
+    import: "@ui/icons"
+    file: "src/ui/icons/Group.tsx"
+    default_size: 28
+    default_color: "#4285F3"
+    description: "Group of people icon"
+  
+  - name: "ChevronRight"
+    import: "@ui/icons"
+    file: "src/ui/icons/ChevronRight.tsx"
+    default_size: 20
+    default_color: "#4285F3"
+    description: "Right arrow chevron"
+  
+  - name: "Calendar"
+    import: "@ui/icons"
+    file: "src/ui/icons/Calendar.tsx"
+    default_size: 28
+    default_color: "#9CA3AF"
+    description: "Calendar/date icon"
+  
+  - name: "ArrowLeft"
+    import: "@ui/icons"
+    file: "src/ui/icons/ArrowLeft.tsx"
+    default_size: 28
+    default_color: "white"
+    description: "Left arrow icon"
+  
+  - name: "Add"
+    import: "@ui/icons"
+    file: "src/ui/icons/Add.tsx"
+    default_size: 24
+    default_color: "white"
+    description: "Plus/add icon"
+  
+  - name: "Clock"
+    import: "@ui/icons"
+    file: "src/ui/icons/Clock.tsx"
+    default_size: 20
+    default_color: "#4285F4"
+    description: "Clock/time icon"
+  
+  - name: "Lock"
+    import: "@ui/icons"
+    file: "src/ui/icons/Lock.tsx"
+    default_size: 20
+    default_color: "#4285F3"
+    description: "Lock/security icon"
+  
+  - name: "Close"
+    import: "@ui/icons"
+    file: "src/ui/icons/Close.tsx"
+    default_size: 16
+    default_color: "#9CA3AF"
+    description: "Close/X icon"
+  
+  - name: "Email"
+    import: "@ui/icons"
+    file: "src/ui/icons/Email.tsx"
+    default_size: 24
+    default_color: "white"
+    description: "Email/mail icon"
+  
+  - name: "ContactCard"
+    import: "@ui/icons"
+    file: "src/ui/icons/ContactCard.tsx"
+    default_size: 20
+    default_color: "#4285F4"
+    description: "Business card/contact icon"
+  
+  - name: "Pencil"
+    import: "@ui/icons"
+    file: "src/ui/icons/Pencil.tsx"
+    default_size: 20
+    default_color: "#4285F4"
+    description: "Edit/pencil icon"
+  
+  - name: "ThreeDotsVertical"
+    import: "@ui/icons"
+    file: "src/ui/icons/ThreeDotsVertical.tsx"
+    default_size: 28
+    default_color: "white"
+    description: "Vertical menu (three dots) icon"
+
+# Components
+# Note: Components will be added in Phase 2
+components: []
+
+# Common Icon Props
+icon_props:
+  - name: "size"
+    type: "number"
+    optional: true
+    description: "Sets both width and height"
+  - name: "color"
+    type: "string"
+    optional: true
+    description: "Fill color"
+  - name: "width"
+    type: "number"
+    optional: true
+    description: "Override width"
+  - name: "height"
+    type: "number"
+    optional: true
+    description: "Override height"
+
+# Export paths
+exports:
+  main: "@ui"
+  tokens: "@ui/tokens"
+  icons: "@ui/icons"

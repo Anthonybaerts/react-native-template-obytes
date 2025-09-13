@@ -1,0 +1,198 @@
+# Vakker UI Library Documentation
+
+## Overview
+
+Vakker is a React Native UI library designed for client management mobile apps. This library provides design tokens, icons, and components that follow the Vakker design system.
+
+## Installation & Setup
+
+### Import Path Alias
+
+Add this to your `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    "paths": {
+      "@ui/*": ["src/ui/*"]
+    }
+  }
+}
+```
+
+### Usage
+
+```tsx
+import { theme, Search, User } from '@ui';
+// or
+import { Search } from '@ui/icons';
+import { colors } from '@ui/tokens';
+```
+
+## Design Tokens
+
+### Colors
+
+```tsx
+import { colors } from '@ui/tokens';
+
+// Primary colors
+colors.primary.main      // #2774F1
+colors.primary.light     // #4285F3
+
+// Success
+colors.success.main      // #4CAF50
+
+// Grayscale
+colors.gray[900]         // #0F1C2D (darkest)
+colors.gray[100]         // #E5E7EB (lightest)
+
+// Semantic colors
+colors.text.primary      // #0F1C2D
+colors.background.primary // #FFF
+```
+
+### Spacing
+
+```tsx
+import { spacing } from '@ui/tokens';
+
+spacing[1]  // 4px
+spacing[2]  // 8px
+spacing[3]  // 12px
+spacing[4]  // 16px
+spacing[5]  // 20px
+spacing[6]  // 24px
+spacing[8]  // 32px
+spacing[10] // 40px
+```
+
+### Radius
+
+```tsx
+import { radius } from '@ui/tokens';
+
+radius.sm     // 4px
+radius.md     // 6px
+radius.lg     // 8px
+radius.xl     // 12px
+radius.pill   // 9999px
+radius.circle // 9999px
+```
+
+### Typography
+
+```tsx
+import { typography } from '@ui/tokens';
+
+typography.fontSize.xs     // 12
+typography.fontSize.sm     // 14
+typography.fontSize.base   // 16
+typography.fontSize.lg     // 18
+typography.fontSize.xl     // 20
+
+typography.fontWeight.normal   // '400'
+typography.fontWeight.semibold // '600'
+typography.fontWeight.bold     // '700'
+```
+
+## Icons
+
+All icons are React Native SVG components with consistent props:
+
+### Props
+
+- `size?: number` - Sets both width and height (default varies per icon)
+- `color?: string` - Fill color (default varies per icon)
+- `width?: number` - Override width
+- `height?: number` - Override height
+- `...SvgProps` - Additional react-native-svg props
+
+### Available Icons
+
+#### Navigation & Actions
+- `Search` - Search icon (default: 20x20, #D1D5DB)
+- `ArrowLeft` - Left arrow (default: 28x28, white)
+- `ChevronRight` - Right chevron (default: 20x20, #4285F3)
+- `Add` - Plus icon (default: 24x24, white)
+- `Close` - X icon (default: 16x16, #9CA3AF)
+
+#### People & Social
+- `User` - Single user (default: 16x16, #4285F3)
+- `AddUser` - Add user (default: 28x28, white)
+- `Group` - Multiple users (default: 28x28, #4285F3)
+
+#### Communication
+- `Call` - Phone (default: 16x16, #4285F3)
+- `Email` - Mail (default: 24x24, white)
+- `ContactCard` - Business card (default: 20x20, #4285F4)
+
+#### Business & Objects
+- `Briefcase` - Work/business (default: 20x20, #4285F3)
+- `Location` - Map pin (default: 16x16, #4285F3)
+- `Calendar` - Date (default: 28x28, #9CA3AF)
+- `Clock` - Time (default: 20x20, #4285F4)
+- `Lock` - Security (default: 20x20, #4285F3)
+- `Pencil` - Edit (default: 20x20, #4285F4)
+
+#### Interface
+- `ThreeDotsVertical` - Menu (default: 28x28, white)
+
+### Icon Examples
+
+```tsx
+import { Search, User, ArrowLeft } from '@ui/icons';
+
+// Default usage
+<Search />
+
+// Custom size and color
+<User size={24} color="#FF0000" />
+
+// Individual width/height
+<ArrowLeft width={32} height={32} color="#4285F3" />
+```
+
+## Components
+
+*Components will be documented here as they are implemented in Phase 2*
+
+## TypeScript
+
+The library is fully typed with TypeScript. All design tokens export their types:
+
+```tsx
+import type { Colors, Spacing, Theme } from '@ui/tokens';
+```
+
+## Development
+
+### File Structure
+
+```
+src/ui/
+├── tokens/           # Design tokens
+│   ├── colors.ts
+│   ├── spacing.ts
+│   ├── radius.ts
+│   ├── typography.ts
+│   ├── theme.ts
+│   └── index.ts
+├── icons/            # SVG icon components
+│   ├── Search.tsx
+│   ├── User.tsx
+│   ├── ...
+│   └── index.ts
+└── index.ts          # Main export
+```
+
+### Adding New Icons
+
+1. Convert Figma SVG to React Native component
+2. Use consistent Props interface with `size`, `color`
+3. Add proper JSDoc documentation with examples
+4. Export from `icons/index.ts`
+
+### Design Token Updates
+
+Update tokens in their respective files under `src/ui/tokens/`. The theme automatically combines all tokens.
