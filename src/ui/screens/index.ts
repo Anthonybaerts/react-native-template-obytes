@@ -8,3 +8,4 @@ export * from './ClientInfoScreen';
 export * from './NewClientScreen';
 export * from './CalendarScreen';
 export * from './NewTaskScreen';
+export * from './LoginScreen';
