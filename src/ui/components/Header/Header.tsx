@@ -13,6 +13,15 @@
  *   onLeftPress={() => navigation.goBack()}
  *   onRightPress={() => showMenu()}
  * />
+ * 
+ * <Header
+ *   title="Nieuwe Taak"
+ *   leftIcon={<ArrowLeft />}
+ *   rightText="Opslaan"
+ *   rightTextColor="#4285F3"
+ *   onLeftPress={() => navigation.goBack()}
+ *   onRightPress={() => handleSave()}
+ * />
  * ```
  */
 
@@ -43,12 +52,22 @@ export interface HeaderProps {
   rightIcon?: React.ReactNode;
   
   /**
+   * Right side text button (alternative to rightIcon)
+   */
+  rightText?: string;
+  
+  /**
+   * Color for right text button
+   */
+  rightTextColor?: string;
+  
+  /**
    * Handler for left icon press
    */
   onLeftPress?: () => void;
   
   /**
-   * Handler for right icon press
+   * Handler for right icon/text press
    */
   onRightPress?: () => void;
   
@@ -62,6 +81,8 @@ export function Header({
   title,
   leftIcon,
   rightIcon,
+  rightText,
+  rightTextColor = theme.colors.primary.main,
   onLeftPress,
   onRightPress,
   style,
@@ -83,7 +104,17 @@ export function Header({
       <Text style={styles.title}>{title}</Text>
       
       <View style={styles.rightSection}>
-        {rightIcon && (
+        {rightText ? (
+          <TouchableOpacity
+            style={styles.textButton}
+            onPress={onRightPress}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.rightText, { color: rightTextColor }]}>
+              {rightText}
+            </Text>
+          </TouchableOpacity>
+        ) : rightIcon ? (
           <TouchableOpacity
             style={styles.iconButton}
             onPress={onRightPress}
@@ -91,7 +122,7 @@ export function Header({
           >
             {rightIcon}
           </TouchableOpacity>
-        )}
+        ) : null}
       </View>
     </View>
   );
@@ -133,5 +164,15 @@ const styles = StyleSheet.create({
   
   iconButton: {
     padding: theme.spacing[1], // Small padding for touch target
+  },
+  
+  textButton: {
+    padding: theme.spacing[1],
+  },
+  
+  rightText: {
+    fontSize: 14,
+    fontWeight: '500',
+    textAlign: 'right',
   },
 });
